@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Maqueta editable Sui Iuris Lex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: sello-led navy hero, ivory reading bands, gold used only as rule and accent; single brand look by choice */
+:root{
+  --navy:#14213D; --navy-2:#1C2D52; --gold:#C9A24A; --gold-soft:#E6CF92;
+  --ivory:#F7F4EC; --paper:#FFFFFF; --ink:#1A2233; --muted:#5A6478; --line:#E3DCCB; --wa:#25D366; --wa-ink:#0B3D1F;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--navy);letter-spacing:.01em}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.3em;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:1rem}
+.btn-wa{background:var(--wa);color:var(--wa-ink)}
+.btn-ghost{border-color:var(--gold);color:var(--gold-soft)}
+.btn svg{width:1.2em;height:1.2em;flex:none}
+.note{background:#FFF8E1;border-bottom:1px solid var(--line);font-size:.85rem;color:#6B5310;text-align:center;padding-block:6px}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);border-bottom:1px solid rgba(201,162,74,.35)}
+.bar{display:flex;align-items:center;gap:20px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.brand img{width:44px;height:44px}
+.brand b{font-family:var(--display);font-size:1.1rem;letter-spacing:.06em;display:block;line-height:1.1}
+.brand small{color:var(--gold-soft);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:18px}
+nav a{color:#D6DCEA;text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--gold-soft)}
+.bar .btn{padding:.55em 1em;font-size:.92rem}
+@media (max-width:860px){nav{display:none}}
+@media (max-width:480px){.bar .btn span{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--navy-2),var(--navy) 60%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-block:56px 64px}
+.hero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;margin-top:12px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{color:#C8D0E0;font-size:1.15rem;max-width:34em;margin-top:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .seal{justify-self:center;width:min(340px,80%);filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#AEB8CC;font-size:.9rem}
+.trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 44px}.hero .seal{grid-row:1;width:150px}}
+
+section.band{padding-block:64px}
+.head{display:grid;gap:10px;max-width:640px;margin-bottom:32px}
+.head p{color:var(--muted)}
+
+/* servicios */
+.sit{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.card .ill{width:100%;max-width:100%;aspect-ratio:5/3;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.card .ic{width:52px;height:52px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:0}
+.card .ic svg{width:48px;height:48px}
+.card .in{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px 22px 20px}
+.card h3{font-size:1.12rem;line-height:1.3}
+.card .sub{font-style:italic;color:var(--navy);font-size:.97rem}
+.card p{color:var(--muted);font-size:.97rem}
+.card a.more{margin-top:auto;padding-top:12px;font-weight:700;color:var(--navy);text-decoration:none;border-top:1px solid var(--line)}
+.card a.more::after{content:" →";color:var(--gold)}
+@media (max-width:900px){.sit{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.sit{grid-template-columns:1fr}}
+
+/* pasos */
+.steps-band{background:var(--navy);color:#fff}
+.steps-band h2{color:#fff}.steps-band .head p{color:#C8D0E0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s;position:relative}
+.step{padding:0 24px 0 0;display:grid;gap:10px;position:relative}
+.step .num{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:var(--gold);background:var(--navy);position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:32px;left:64px;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,162,74,.2))}
+.step h3{color:#fff;font-size:1.25rem}
+.step p{color:#C8D0E0}
+.step .you{font-size:.85rem;color:var(--gold-soft);letter-spacing:.04em}
+.motto{margin-top:40px;border:1px solid rgba(201,162,74,.5);border-radius:8px;padding:18px 22px;font-family:var(--display);font-size:clamp(1rem,2.2vw,1.3rem);color:var(--gold-soft);text-align:center}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.step:not(:last-child)::after{display:none}}
+
+/* compra segura */
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.plan{margin:0}.plan svg{width:100%;max-width:100%;height:auto;display:block}
+.check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.check li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"✓";color:var(--gold);font-weight:700}
+.check b{color:var(--navy)}
+.check small{color:var(--muted);font-size:.85rem;text-align:right}
+@media (max-width:760px){.split{grid-template-columns:1fr}.plan svg{max-height:340px}.check li{grid-template-columns:28px 1fr}.check small{grid-column:2;text-align:left}}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--navy)}
+.area{padding:22px 20px 8px 0;display:grid;gap:10px;align-content:start;min-width:0}
+.area+.area{padding-left:20px;border-left:1px solid var(--line)}
+.area h3{font-size:1.05rem}
+.area ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.95rem;display:grid;gap:4px}
+@media (max-width:900px){.areas{grid-template-columns:repeat(2,1fr)}.area:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:520px){.areas{grid-template-columns:1fr}.area,.area+.area{padding-left:0;border-left:0;border-bottom:1px solid var(--line);padding-bottom:16px}}
+
+/* bodas */
+.boda{color:#fff;background:var(--navy)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:72px}
+.boda .txt{display:grid;gap:14px;max-width:520px}
+.boda h2{color:#fff}
+.boda p{color:#DCE2EE}
+.volcan{width:100%;max-width:100%;height:auto;border-radius:12px;border:1px solid rgba(201,162,74,.5)}
+@media (max-width:760px){.bgrid{grid-template-columns:1fr;padding-block:52px}.volcan{grid-row:1}}
+
+/* faq */
+.faq{display:grid;gap:0;max-width:820px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:8px;max-width:65ch}
+
+/* contacto */
+.contact{background:var(--paper);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.cinfo{display:grid;gap:14px;align-content:start}
+.cinfo dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:8px 0 0}
+.cinfo dt{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;padding-top:2px}
+.cinfo dd{margin:0;font-weight:600;color:var(--navy)}
+.cinfo .tbd{color:#9A7B2E;font-weight:400;font-style:italic}
+form{display:grid;gap:12px;background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:22px}
+label{font-size:.88rem;font-weight:600;color:var(--navy);display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:.65em .8em;border:1px solid #CFC6B0;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+form button{justify-self:start;border:0;cursor:pointer}
+#formMsg{font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#AEB8CC;font-size:.9rem}
+footer .wrap{padding-block:28px calc(28px + 64px);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
+
+.float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:999px;padding:.85em 1.2em}
+@media (prefers-reduced-motion:no-preference){.float{animation:pop .5s ease-out .6s both}@keyframes pop{from{transform:translateY(12px)}to{transform:none}}}
+</style>
+<script src="config.js"></script>
+<script>window.ED_STANDALONE=true</script>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
+
+<div class="note"><div class="wrap">Maqueta de propuesta. Ilustraciones originales; pueden complementarse con fotografías reales del despacho.</div></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><img src="img/sello.png" alt="Sello Sui Iuris Lex"><span><b>SUI IURIS LEX</b><small>Despacho jurídico</small></span></a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a><a href="#pasos">Cómo trabajamos</a><a href="#compra">Compra segura</a><a href="#bodas">Matrimonio</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20quiero%20una%20consulta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>7549-6640</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Abogado y notario · El Salvador</div>
+      <h1>Asesoría jurídica y notarial <em>con criterio</em> y responsabilidad</h1>
+      <p class="lead">Acompañamos a personas, familias y empresas en trámites inmobiliarios ante el CNR, servicios notariales, derecho de familia, derecho mercantil y procesos judiciales.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20quiero%20una%20consulta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="trust"><span>Trámites ante el CNR</span><span>Servicios notariales</span><span>R.M. Díaz, asesor legal</span></div>
+    </div>
+    <img class="seal" src="img/sello.png" alt="Sello de Sui Iuris Lex con la figura de la Justicia, R.M. Díaz, Asesor Legal">
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Servicios</div>
+      <h2>Servicios jurídicos y notariales</h2>
+      <p>Cada servicio cuenta con una página propia que detalla el procedimiento, los documentos requeridos y un acceso directo a WhatsApp.</p>
+    </div>
+    <div class="sit">
+      <article class="card">
+        <img class="ill" src="img/s-hipoteca.svg" alt="" loading="lazy">
+        <div class="in"><h3>Cancelación de hipoteca</h3><p class="sub">¿Ya pagó su préstamo y la hipoteca sigue inscrita?</p>
+        <p>Gestionamos el finiquito, elaboramos la escritura de cancelación y la presentamos para su inscripción en el CNR.</p>
+        <a class="more" href="#contacto">Ver el trámite</a></div>
+      </article>
+      <article class="card">
+        <img class="ill" src="img/s-terreno.svg" alt="" loading="lazy">
+        <div class="in"><h3>Remedición y rectificación de terrenos</h3><p class="sub">¿El área real no coincide con la escritura?</p>
+        <p>Coordinamos la remedición y la ubicación de mojones, rectificamos la escritura e inscribimos el área correcta.</p>
+        <a class="more" href="#contacto">Ver el trámite</a></div>
+      </article>
+      <article class="card">
+        <img class="ill" src="img/s-compra.svg" alt="" loading="lazy">
+        <div class="in"><h3>Revisión previa a la compra</h3><p class="sub">¿Va a adquirir una casa, terreno o lote?</p>
+        <p>Verificamos hipotecas, embargos, tracto sucesivo, matrícula en el CNR y solvencia municipal antes de que usted pague.</p>
+        <a class="more" href="#compra">Ver la revisión</a></div>
+      </article>
+      <article class="card">
+        <img class="ill" src="img/s-viaje.svg" alt="" loading="lazy">
+        <div class="in"><h3>Autorización de viaje de menores</h3><p class="sub">¿Su hijo viajará con uno solo de sus padres?</p>
+        <p>Preparamos la autorización notarial de salida del país conforme a los requisitos de migración.</p>
+        <a class="more" href="#contacto">Ver requisitos</a></div>
+      </article>
+      <article class="card">
+        <img class="ill" src="img/s-matrimonio.svg" alt="" loading="lazy">
+        <div class="in"><h3>Matrimonio civil</h3><p class="sub">¿Desean celebrar su matrimonio?</p>
+        <p>Celebramos matrimonios civiles en el lugar que la pareja elija y legalizamos matrimonios celebrados en el extranjero.</p>
+        <a class="more" href="#bodas">Ver opciones</a></div>
+      </article>
+      <article class="card">
+        <img class="ill" src="img/s-empresa.svg" alt="" loading="lazy">
+        <div class="in"><h3>Constitución de empresas</h3><p class="sub">¿Desea formalizar su negocio?</p>
+        <p>Constitución de sociedades, licencias, permisos sanitarios y ambientales, y contratos mercantiles.</p>
+        <a class="more" href="#areas">Ver servicios</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band steps-band" id="pasos">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Nuestra gestión en 3 pasos</div>
+      <h2>Un proceso claro, validado por usted en cada etapa</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Diagnóstico jurídico</h3><p>Analizamos su legitimación y la viabilidad de su caso con los documentos que tenga.</p><div class="you">Usted recibe: un análisis claro de su situación.</div></div>
+      <div class="step"><div class="num">2</div><h3>Estrategia personalizada</h3><p>Proponemos un plan de acción con pasos, plazos y costos, para su validación.</p><div class="you">Usted decide: aprueba o ajusta el plan.</div></div>
+      <div class="step"><div class="num">3</div><h3>Gestión integral</h3><p>Ejecutamos la gestión técnica y legal necesaria hasta la inscripción o resolución.</p><div class="you">Usted recibe: su trámite terminado.</div></div>
+    </div>
+    <div class="motto">Asesoramos con criterio, usted valida, nosotros ejecutamos.</div>
+  </div>
+</section>
+
+<section class="band" id="compra">
+  <div class="wrap split">
+    <figure class="plan" aria-label="Ilustración de un plano de lotificación con un lote verificado">
+      <svg viewBox="0 0 320 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="1" width="318" height="378" rx="10" fill="var(--navy)"/>
+        <g stroke="rgba(230,207,146,.35)" stroke-width="1.2">
+          <path d="M30 60h260v260H30Z"/><path d="M30 190h260"/><path d="M150 60v260"/>
+          <path d="M30 125h120M30 255h120M150 125h140M150 255h140M220 60v130M220 190v130M90 60v65M90 255v65"/>
+        </g>
+        <path d="M150 190h70v65h-70Z" fill="rgba(201,162,74,.22)" stroke="var(--gold)" stroke-width="2"/>
+        <g fill="var(--gold)"><rect x="146" y="186" width="8" height="8"/><rect x="216" y="186" width="8" height="8"/><rect x="146" y="251" width="8" height="8"/><rect x="216" y="251" width="8" height="8"/></g>
+        <g font-family="Source Sans 3, sans-serif" font-size="12" fill="rgba(230,207,146,.6)"><text x="52" y="97">L-1</text><text x="112" y="97">L-2</text><text x="176" y="97">L-3</text><text x="246" y="97">L-4</text><text x="80" y="160">L-5</text><text x="246" y="160">L-6</text><text x="80" y="226">L-7</text><text x="246" y="226">L-8</text><text x="52" y="292">L-9</text><text x="176" y="292">L-10</text><text x="246" y="292">L-11</text></g>
+        <text x="185" y="227" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="var(--gold-soft)">Lote 9</text>
+        <text x="30" y="44" font-family="Source Sans 3, sans-serif" font-size="11" letter-spacing="2" fill="rgba(230,207,146,.7)">PLANO DE LOTIFICACIÓN · REF.</text>
+        <circle cx="262" cy="340" r="26" stroke="var(--gold)" stroke-width="2"/><path d="m250 340 8 8 16-16" stroke="var(--gold)" stroke-width="2.4"/>
+        <text x="30" y="345" font-family="Source Sans 3, sans-serif" font-size="12" fill="#C8D0E0">Matrícula CNR verificada</text>
+      </svg>
+    </figure>
+    <div>
+      <div class="eyebrow">Compra segura</div>
+      <h2>Revisión jurídica previa a la compra de un inmueble</h2>
+      <p style="color:var(--muted);margin-top:10px">Antes de firmar o pagar, verificamos que la propiedad esté en condiciones de ser adquirida con plena seguridad jurídica.</p>
+      <ul class="check">
+        <li><b>Libre de hipotecas</b><small>Registro de la Propiedad</small></li>
+        <li><b>Sin embargos ni gravámenes</b><small>Registro de la Propiedad</small></li>
+        <li><b>Tracto sucesivo vigente</b><small>Cadena de dueños completa</small></li>
+        <li><b>Matrícula en el CNR</b><small>Inscripción y área</small></li>
+        <li><b>Solvente de impuestos municipales</b><small>Alcaldía</small></li>
+        <li><b>Escrituración inmediata</b><small>Notario</small></li>
+      </ul>
+      <div style="margin-top:22px"><a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20quiero%20revisar%20una%20propiedad%20antes%20de%20comprarla" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Revisar una propiedad</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="areas" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Áreas de gestión especializada</div><h2>Un mismo despacho para lo notarial y lo judicial.</h2></div>
+    <div class="areas">
+      <div class="area"><h3>Inmobiliario y notarial</h3><ul><li>Compraventas, donaciones y testamentos</li><li>Hipotecas e inscripción en el Registro</li><li>Compraventa y arrendamiento habitacional, agrícola o comercial</li></ul></div>
+      <div class="area"><h3>Familia, niñez y adolescencia</h3><ul><li>Matrimonios con logística a su medida</li><li>Cuotas alimenticias y cuidado personal</li><li>Régimen de comunicación y trato</li><li>Autorizaciones de salida del país</li></ul></div>
+      <div class="area"><h3>Mercantil y empresas</h3><ul><li>Constitución de sociedades</li><li>Licencias, permisos sanitarios y ambientales</li><li>Contratos mercantiles</li></ul></div>
+      <div class="area"><h3>Representación judicial</h3><ul><li>Litigio civil y mercantil</li><li>Divorcios, pensiones y medidas de protección</li><li>Contencioso-administrativo</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="boda" id="bodas">
+  <div class="wrap bgrid">
+    <div class="txt">
+      <div class="eyebrow">Matrimonio civil</div>
+      <h2>Celebramos su matrimonio donde ustedes lo elijan</h2>
+      <p>En nuestra oficina, en un salón o en un lugar emblemático como el Volcán Chaparrastique. Nos encargamos de los requisitos legales y de la logística notarial. Si contrajeron matrimonio en el extranjero, revisamos su caso y, si procede, lo legalizamos.</p>
+      <div><a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20deseamos%20informaci%C3%B3n%20sobre%20matrimonio%20civil" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar información</a></div>
+    </div>
+    <img class="volcan" src="img/s-matrimonio.svg" alt="Ilustración de un arco floral frente al Volcán Chaparrastique">
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
+    <div class="faq">
+      <details open><summary>Ya pagué mi préstamo. ¿Por qué la hipoteca sigue en el CNR?</summary><p>Pagar no borra la hipoteca del Registro. Hace falta una escritura de cancelación firmada por el acreedor y su inscripción en el CNR. Nosotros la elaboramos y la presentamos.</p></details>
+      <details><summary>Mi terreno mide distinto de lo que dice la escritura. ¿Qué hago?</summary><p>Se hace una remedición con un topógrafo y luego la rectificación de la escritura para inscribir el área real. Primero revisamos sus documentos para decirle si procede.</p></details>
+      <details><summary>¿Necesito permiso notarial si viajo solo con mi hijo?</summary><p>Cuando un menor sale del país con uno solo de sus padres o con otra persona, migración pide la autorización del padre o madre que no viaja. La preparamos ante notario.</p></details>
+      <details><summary>¿Puedo enviar mis documentos por WhatsApp?</summary><p>Sí. Envíe una foto clara de su escritura o documento y le respondemos con el siguiente paso. La consulta inicial no crea una relación abogado-cliente hasta que acordemos el servicio.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap cgrid">
+    <div class="cinfo">
+      <div class="eyebrow">Contacto</div>
+      <h2>Solicite su consulta</h2>
+      <dl>
+        <dt>WhatsApp</dt><dd>+503 7549-6640</dd>
+        <dt>Facebook</dt><dd>@suiiurislex</dd>
+        <dt>Web</dt><dd>suiiurislex.com.sv</dd>
+        <dt>Oficina</dt><dd class="tbd">Dirección por confirmar</dd>
+        <dt>Horario</dt><dd class="tbd">Horario por confirmar</dd>
+      </dl>
+      <div><a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20quiero%20una%20consulta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Abrir WhatsApp</a></div>
+    </div>
+    <form id="cform" novalidate>
+      <label for="f-name">Nombre<input id="f-name" name="name" autocomplete="name" placeholder="Su nombre"></label>
+      <label for="f-serv">Servicio
+        <select id="f-serv" name="serv"><option>Cancelación de hipoteca</option><option>Remedición de terreno</option><option>Compra segura</option><option>Permiso de viaje de menores</option><option>Boda o matrimonio</option><option>Empresas</option><option>Otro</option></select></label>
+      <label for="f-msg">Mensaje<textarea id="f-msg" name="msg" rows="4" placeholder="Cuéntenos brevemente su caso"></textarea></label>
+      <button class="btn btn-wa" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p id="formMsg">En el sitio real, este botón abre WhatsApp con su mensaje ya escrito.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>SUI IURIS LEX</b> · Despacho jurídico · R.M. Díaz, Asesor Legal</div>
+    <div>+503 7549-6640 · @suiiurislex · La información de este sitio es orientativa y no sustituye una consulta.</div>
+  </div>
+</footer>
+
+<a class="btn btn-wa float" href="https://wa.me/50375496640?text=Hola%2C%20quiero%20una%20consulta" target="_blank" rel="noopener" aria-label="Consulta por WhatsApp"><svg><use href="#wa"/></svg>Consulta</a>
+
+<script>
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('f-name').value.trim(), s=document.getElementById('f-serv').value, m=document.getElementById('f-msg').value.trim();
+  var t='Hola, soy '+(n||'[nombre]')+'. Consulta sobre: '+s+'. '+m;
+  document.getElementById('formMsg').textContent='Mensaje que se enviaría a WhatsApp: "'+t+'"';
+});
+</script>
+
+<style>
+/* Editor del cliente: barra flotante navy/dorado sobre la maqueta */
+.ed-bar{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(20,33,61,.25);font-family:var(--body);max-width:calc(100vw - 24px - 140px)}
+.ed-bar button,.ed-modal button{font:inherit;font-size:.9rem;font-weight:700;border-radius:8px;padding:.55em .9em;cursor:pointer;border:1px solid var(--line);background:var(--ivory);color:var(--navy)}
+.ed-bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ed-bar button.primary,.ed-modal button.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.ed-count{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:999px;background:var(--navy);color:#fff;font-size:.75rem;margin-left:4px;padding:0 .35em}
+.ed-bar button.on .ed-count{background:var(--gold);color:var(--navy)}
+@media (max-width:560px){.ed-bar{max-width:calc(100vw - 24px)};.float{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+body.editing .float{display:none}
+body.editing [data-eid]{outline:1px dashed rgba(201,162,74,.7);outline-offset:2px;border-radius:2px;cursor:text}
+body.editing [data-eid]:hover{outline:2px solid var(--gold)}
+body.editing [data-eid]:focus{outline:2px solid var(--gold);background:rgba(230,207,146,.22)}
+[data-eid].ed-changed{background:rgba(255,230,140,.35);box-shadow:inset 0 -2px 0 var(--gold)}
+.ed-banner{background:var(--gold);color:var(--navy);font-weight:700;text-align:center;font-size:.92rem;padding-block:8px}
+.ed-banner .wrap{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center;align-items:center}
+.ed-note-holder{flex-basis:100%}
+body:not(.editing) .ed-note-holder{display:none}
+.ed-note-btn{display:none;font:inherit;font-size:.82rem;font-weight:700;border:1px dashed var(--gold);background:#FFF8E1;color:#6B5310;border-radius:6px;padding:.35em .7em;cursor:pointer;margin-bottom:14px}
+body.editing .ed-note-btn{display:inline-block}
+.ed-notebox{display:block;background:#FFF8E1;border:1px solid #E6CF92;border-radius:8px;padding:10px 12px;margin-bottom:16px;color:#6B5310;font-size:.95rem}
+.ed-notebox b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.ed-notebox textarea{width:100%;min-height:70px;border:1px solid #E6CF92;background:#fff}
+.ed-back{position:fixed;inset:0;z-index:50;background:rgba(20,33,61,.55);display:grid;place-items:center;padding:16px}
+.ed-modal{background:#fff;color:var(--ink);border-radius:12px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px;display:grid;gap:14px;font-family:var(--body)}
+.ed-modal h2{font-size:1.35rem}
+.ed-modal ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.ed-modal .muted{color:var(--muted);font-size:.95rem}
+.ed-modal .row{display:flex;flex-wrap:wrap;gap:8px}
+.ed-list{display:grid;gap:10px}
+.ed-item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px;font-size:.93rem;min-width:0}
+.ed-item .sec{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.ed-item del{color:#8A5A5A}
+.ed-item ins{text-decoration:none;color:var(--navy);font-weight:600}
+.ed-item button{justify-self:start;font-size:.8rem;padding:.3em .7em;font-weight:600}
+.ed-modal textarea.ed-out{width:100%;min-height:160px;font-size:.85rem}
+.ed-toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;background:var(--navy);color:#fff;padding:.6em 1.1em;border-radius:8px;font-weight:600;font-size:.92rem}
+</style>
+<div class="ed-bar" role="toolbar" aria-label="Herramientas de edición">
+  <button type="button" id="edToggle">Editar textos</button>
+  <button type="button" id="edView">Mis cambios<span class="ed-count" id="edCount">0</span></button>
+  <button type="button" class="primary" id="edSend">Enviar cambios</button>
+  <button type="button" id="edHelp" aria-label="Ayuda">?</button>
+</div>
+<div class="ed-toast" id="edToast" hidden></div>
+<div class="ed-back" id="edBack" hidden><div class="ed-modal" role="dialog" aria-modal="true" id="edModal"></div></div>
+<script>
+(function(){
+var KEY='suiiurislex-maqueta-cambios-v1'+(window.ED_PRELOAD?'-preview':'');
+var SEL='.note .wrap,.brand b,.brand small,nav a,.bar .btn span,.eyebrow,h1,h2,h3,p,li,summary,.you,.motto,dt,dd,.trust span,footer .wrap>div,.btn .ed-t,label .ed-t';
+var store={t:{},n:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.t)store=s;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}if(window.ED_HOOK&&!window.ED_APPLYING)window.ED_HOOK.changed();}
+var $=function(id){return document.getElementById(id)};
+var main=document.body;
+// envolver textos sueltos de botones y etiquetas para que se puedan editar sin borrar íconos
+document.querySelectorAll('.btn,label').forEach(function(b){
+  Array.prototype.slice.call(b.childNodes).forEach(function(n){
+    if(n.nodeType===3&&n.textContent.trim()){var sp=document.createElement('span');sp.className='ed-t';n.parentNode.insertBefore(sp,n);sp.appendChild(n);}
+  });
+});
+function sectionName(el){
+  if(el.closest('header'))return 'Encabezado';
+  if(el.closest('footer'))return 'Pie de página';
+  if(el.closest('.note'))return 'Aviso superior';
+  if(el.closest('.float'))return 'Botón flotante';
+  var s=el.closest('section');
+  if(s){var e=s.querySelector('.eyebrow');var name=e?(orig[e.dataset.eid]||e.textContent):'Sección';
+    if(s.classList.contains('hero'))name='Portada';
+    var c=el.closest('.card,.step,.area,details');
+    if(c&&c!==el){var h=c.querySelector('h3,summary');if(h&&h!==el)name+=' · '+(orig[h.dataset.eid]||h.textContent).trim();}
+    return name.trim();}
+  return 'Página';
+}
+var els=[],orig={},secs={};
+document.querySelectorAll(SEL).forEach(function(el){
+  if(el.closest('.ed-bar,.ed-back,svg'))return;
+  for(var p=el.parentElement;p;p=p.parentElement){if(p.dataset&&p.dataset.eid)return;}
+  if(el.querySelector('[data-eid]'))return;
+  var id=String(els.length);el.dataset.eid=id;orig[id]=el.innerHTML;els.push(el);
+});
+els.forEach(function(el){secs[el.dataset.eid]=sectionName(el);});
+function txt(html){var d=document.createElement('div');d.innerHTML=html;return d.textContent.replace(/\s+/g,' ').trim();}
+// aplicar cambios guardados
+Object.keys(store.t).forEach(function(id){var el=els[id];if(el&&txt(store.t[id])!==txt(orig[id])){el.innerHTML=store.t[id];el.classList.add('ed-changed');}else delete store.t[id];});
+// notas por sección
+var noteSecs=[];
+document.querySelectorAll('main>section, footer').forEach(function(s,i){
+  var w=s.querySelector('.wrap');if(!w)return;
+  var name=s.classList.contains('hero')?'Portada':(s.tagName==='FOOTER'?'Pie de página':((s.querySelector('.eyebrow')||{}).textContent||'Sección '+(i+1)));
+  name=name.trim();noteSecs.push({key:'s'+i,name:name});
+  var holder=document.createElement('div');holder.className='ed-note-holder';holder.style.gridColumn='1/-1';
+  var btn=document.createElement('button');btn.type='button';btn.className='ed-note-btn';btn.textContent='+ Dejar una nota para esta sección (fotos, colores, ideas...)';
+  holder.appendChild(btn);
+  var box=document.createElement('div');box.className='ed-notebox';box.hidden=!store.n['s'+i];
+  box.innerHTML='<b>Nota para Fernando · '+name.replace(/</g,'&lt;')+'</b>';
+  var ta=document.createElement('textarea');ta.id='ed-note-s'+i;ta.placeholder='Escriba aquí lo que desea cambiar en esta sección';ta.value=store.n['s'+i]||'';
+  ta.addEventListener('input',function(){if(ta.value.trim())store.n['s'+i]=ta.value;else delete store.n['s'+i];save();count();});
+  box.appendChild(ta);holder.appendChild(box);
+  btn.addEventListener('click',function(){box.hidden=false;ta.focus();});
+  w.insertBefore(holder,w.firstChild);
+});
+function noteName(k){for(var i=0;i<noteSecs.length;i++)if(noteSecs[i].key===k)return noteSecs[i].name;return k;}
+function changes(){var out=[];els.forEach(function(el){var id=el.dataset.eid;var a=txt(orig[id]),b=txt(el.innerHTML);if(a!==b)out.push({id:id,sec:secs[id],antes:a,ahora:b});});return out;}
+function count(){var n=changes().length+Object.keys(store.n).length;$('edCount').textContent=n;return n;}
+var editing=false;
+function setEdit(on){
+  editing=on;document.body.classList.toggle('editing',on);
+  els.forEach(function(el){if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable');});
+  if(on)document.querySelectorAll('details').forEach(function(d){d.open=true;});
+  $('edToggle').classList.toggle('on',on);$('edToggle').textContent=on?'Terminar de editar':'Editar textos';
+  var bn=$('edBanner');if(bn)bn.hidden=!on;
+}
+var banner=document.createElement('div');banner.className='ed-banner';banner.id='edBanner';banner.hidden=true;
+banner.innerHTML='<div class="wrap"><span>Modo edición: toque cualquier texto con borde punteado y escriba. Los cambios se guardan solos.</span></div>';
+document.body.insertBefore(banner,document.body.firstChild);
+$('edToggle').addEventListener('click',function(){if(!editing&&window.ED_HOOK&&!window.ED_HOOK.canEdit(function(){setEdit(true);}))return;setEdit(!editing);});
+// en modo edición, los enlaces y el formulario no navegan
+document.addEventListener('click',function(e){
+  if(!editing)return;
+  var a=e.target.closest('a,summary,button[type=submit]');
+  if(a&&!a.closest('.ed-bar,.ed-back,.ed-note-holder'))e.preventDefault();
+},true);
+document.addEventListener('keydown',function(e){
+  var el=e.target.closest&&e.target.closest('[contenteditable=true]');if(!el)return;
+  if(e.key==='Enter'&&!/^(P|LI|DD|DIV)$/.test(el.tagName)){e.preventDefault();}
+  if(e.key===' '&&el.closest('summary,a,button')){e.preventDefault();document.execCommand('insertText',false,' ');}
+});
+document.addEventListener('paste',function(e){
+  var el=e.target.closest&&e.target.closest('[contenteditable=true]');if(!el)return;
+  e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t);
+});
+document.addEventListener('input',function(e){
+  var el=e.target.closest&&e.target.closest('[data-eid]');if(!el)return;
+  var id=el.dataset.eid;var ch=txt(el.innerHTML)!==txt(orig[id]);
+  el.classList.toggle('ed-changed',ch);
+  if(ch)store.t[id]=el.innerHTML;else delete store.t[id];save();count();
+});
+function toast(m){var t=$('edToast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true;},2600);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function report(){
+  var c=changes(),lines=['Cambios a la maqueta de Sui Iuris Lex',''];
+  c.forEach(function(x,i){lines.push((i+1)+'. '+x.sec);lines.push('   Antes: '+x.antes);lines.push('   Ahora: '+x.ahora);lines.push('');});
+  var ks=Object.keys(store.n);
+  if(ks.length){lines.push('Notas:');ks.forEach(function(k){lines.push('- '+noteName(k)+': '+store.n[k].trim());});}
+  if(!c.length&&!ks.length)lines.push('(Sin cambios)');
+  return lines.join('\n');
+}
+var back=$('edBack'),modal=$('edModal');
+function open(html){modal.innerHTML=html;back.hidden=false;var b=modal.querySelector('button');if(b)b.focus();}
+function close(){back.hidden=true;}
+back.addEventListener('click',function(e){if(e.target===back)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!back.hidden)close();});
+function help(){
+  open('<h2>Cómo sugerir cambios</h2><ol>'+
+  '<li>Pulse <b>Editar textos</b>. Los textos que se pueden cambiar quedan con un borde punteado.</li>'+
+  '<li>Toque un texto y escriba encima, como en un documento. Lo que cambie queda resaltado en amarillo.</li>'+
+  '<li>Para pedir algo que no es texto (una foto, un color, quitar o agregar una sección), use <b>Dejar una nota</b> al inicio de cada sección.</li>'+
+  (window.ED_API?'<li>Cuando termine, pulse <b>Terminar de editar</b>. Si quiere, use <b>Enviar cambios</b> para avisar por WhatsApp.</li></ol>':'<li>Cuando termine, pulse <b>Enviar cambios</b> y mándelos por WhatsApp.</li></ol>')+
+  (window.ED_API?'<p class="muted">Sus cambios se guardan solos en línea. Cualquiera que abra este mismo enlace los verá. Esta maqueta es una vista de prueba: nada de lo que escriba se publica en el sitio real hasta que se apruebe.</p>':'<p class="muted">Sus cambios se guardan en este dispositivo y navegador. Esta maqueta es una vista de prueba: nada de lo que escriba se publica hasta que se apruebe.</p>')+
+  '<div class="row"><button type="button" class="primary" id="edGo">Empezar a editar</button><button type="button" id="edX">Cerrar</button></div>');
+  $('edGo').onclick=function(){close();if(window.ED_HOOK&&!window.ED_HOOK.canEdit(function(){setEdit(true);}))return;setEdit(true);};$('edX').onclick=close;
+  try{localStorage.setItem(KEY+'-ayuda','1');}catch(e){}
+}
+function view(){
+  var c=changes(),ks=Object.keys(store.n),h='<h2>Mis cambios</h2>';
+  if(!c.length&&!ks.length)h+='<p class="muted">Todavía no hay cambios. Pulse <b>Editar textos</b> y toque cualquier texto para cambiarlo.</p>';
+  h+='<div class="ed-list">';
+  c.forEach(function(x){h+='<div class="ed-item"><span class="sec">'+esc(x.sec)+'</span><del>'+esc(x.antes)+'</del><ins>'+esc(x.ahora)+'</ins><div class="row"><button type="button" data-go="'+x.id+'">Ver en la página</button><button type="button" data-undo="'+x.id+'">Restaurar original</button></div></div>';});
+  ks.forEach(function(k){h+='<div class="ed-item"><span class="sec">Nota · '+esc(noteName(k))+'</span><span>'+esc(store.n[k])+'</span></div>';});
+  h+='</div><div class="row"><button type="button" class="primary" id="edS2">Enviar cambios</button><button type="button" id="edX">Cerrar</button>'+'<button type="button" id="edImp">Ver cambios recibidos</button>'+((c.length||ks.length)?'<button type="button" id="edReset">Borrar todos mis cambios</button>':'')+'</div>';
+  open(h);
+  $('edX').onclick=close;$('edS2').onclick=send;$('edImp').onclick=imp;
+  var r=$('edReset');if(r)r.onclick=function(){
+    if(r.dataset.sure){els.forEach(function(el){el.innerHTML=orig[el.dataset.eid];el.classList.remove('ed-changed');});store={t:{},n:{}};save();document.querySelectorAll('.ed-notebox textarea').forEach(function(t){t.value='';t.parentNode.hidden=true;});count();view();toast('Se restauró la maqueta original');}
+    else{r.dataset.sure='1';r.textContent='Pulse otra vez para confirmar';}
+  };
+  modal.querySelectorAll('[data-undo]').forEach(function(b){b.onclick=function(){var id=b.dataset.undo;els[id].innerHTML=orig[id];els[id].classList.remove('ed-changed');delete store.t[id];save();count();view();};});
+  modal.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){close();var el=els[b.dataset.go];var d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});};});
+}
+function send(){
+  var t=report(),n=count();
+  if(!n){view();return;}
+  var url='https://wa.me/?text='+encodeURIComponent(t);
+  var long=url.length>6000;
+  open('<h2>Enviar cambios</h2><p class="muted">Tiene '+n+' cambio'+(n===1?'':'s')+'. Puede mandarlos por WhatsApp o copiarlos y pegarlos en un mensaje.</p>'+
+  '<textarea class="ed-out" id="edOut" readonly>'+esc(t)+'</textarea>'+
+  (long?'<p class="muted">El texto es largo para enviarlo directo. Pulse <b>Copiar texto</b> y péguelo en el chat de WhatsApp.</p>':'')+
+  '<div class="row">'+(long?'':'<a class="btn btn-wa" id="edWa" href="'+url+'" target="_blank" rel="noopener">Abrir WhatsApp</a>')+
+  '<button type="button" class="primary" id="edCopy">Copiar texto</button>'+
+  (window.ED_STANDALONE?'<button type="button" id="edDl">Descargar archivo</button>':'')+
+  '<button type="button" id="edX">Cerrar</button></div>');
+  $('edX').onclick=close;
+  $('edCopy').onclick=function(){var ta=$('edOut');
+    function fb(){ta.focus();ta.select();try{document.execCommand('copy');toast('Texto copiado. Péguelo en WhatsApp.');}catch(e){toast('Seleccione el texto y cópielo');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Texto copiado. Péguelo en WhatsApp.');},fb);else fb();};
+  var dl=$('edDl');if(dl)dl.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='Cambios-maqueta-Sui-Iuris-Lex.txt';document.body.appendChild(a);a.click();a.remove();};
+}
+function applyText(t){
+  var lines=t.replace(/\r/g,'').split('\n'),ok=0,miss=[],inNotes=false,lastNote=null;
+  for(var i=0;i<lines.length;i++){
+    var L=lines[i];
+    if(/^\s*Notas:\s*$/.test(L)){inNotes=true;continue;}
+    if(inNotes){
+      var m=L.match(/^\s*-\s*(.+?):\s(.*)$/);
+      var hit=null;if(m)noteSecs.forEach(function(ns){if(ns.name===m[1].trim())hit=ns.key;});
+      if(hit){store.n[hit]=m[2];lastNote=hit;ok++;}
+      else if(lastNote&&L.trim())store.n[lastNote]+='\n'+L.trim();
+      continue;
+    }
+    var a=L.match(/^\s*Antes:\s?(.*)$/);
+    if(a&&i+1<lines.length){var b=lines[i+1].match(/^\s*Ahora:\s?(.*)$/);if(!b)continue;i++;
+      var antes=a[1].replace(/\s+/g,' ').trim(),ahora=b[1].trim(),found=null;
+      els.forEach(function(el){if(found===null&&txt(orig[el.dataset.eid])===antes)found=el;});
+      if(found){found.textContent=ahora;var id=found.dataset.eid;store.t[id]=found.innerHTML;found.classList.add('ed-changed');ok++;}
+      else miss.push(antes);
+    }
+  }
+  document.querySelectorAll('.ed-notebox textarea').forEach(function(ta){var k=ta.id.replace('ed-note-','');ta.value=store.n[k]||'';ta.parentNode.hidden=!store.n[k];});
+  save();count();return {ok:ok,miss:miss};
+}
+function imp(){
+  open('<h2>Ver cambios recibidos</h2><p class="muted">Pegue aquí el mensaje de cambios que le enviaron. Los cambios se aplican a la página y quedan resaltados en amarillo.</p>'+
+  '<textarea class="ed-out" id="edIn" placeholder="Cambios a la maqueta de Sui Iuris Lex..."></textarea><p class="muted" id="edImpMsg"></p>'+
+  '<div class="row"><button type="button" class="primary" id="edApply">Aplicar cambios</button><button type="button" id="edX">Cerrar</button></div>');
+  $('edX').onclick=close;
+  $('edApply').onclick=function(){var r=applyText($('edIn').value);
+    if(!r.ok&&!r.miss.length){$('edImpMsg').textContent='No se encontraron cambios en ese texto. Pegue el mensaje completo, desde "Cambios a la maqueta".';return;}
+    if(r.miss.length){$('edImpMsg').innerHTML='Se aplicaron '+r.ok+'. No se encontró el texto original de '+r.miss.length+': '+r.miss.map(esc).join(' | ');}
+    else{close();toast('Se aplicaron '+r.ok+' cambios');document.body.classList.add('editing-preview');var f=document.querySelector('.ed-changed');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});}
+  };
+}
+$('edView').onclick=view;$('edSend').onclick=send;$('edHelp').onclick=help;
+function syncNotes(){document.querySelectorAll('.ed-notebox textarea').forEach(function(ta){var k=ta.id.replace('ed-note-','');ta.value=store.n[k]||'';ta.parentNode.hidden=!store.n[k];});}
+window.ED={els:els,orig:orig,txt:txt,getStore:function(){return store;},setStore:function(x){store=x;},syncNotes:syncNotes,toast:toast,open:open,close:close,count:count,changes:changes,report:report,setEdit:setEdit,isEditing:function(){return editing;},esc:esc,$:$,saveLocal:function(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}};
+count();
+var seen=false;try{seen=!!localStorage.getItem(KEY+'-ayuda');}catch(e){}
+if(window.ED_PRELOAD){var r0=applyText(window.ED_PRELOAD);setTimeout(function(){toast('Vista previa con '+r0.ok+' cambios recibidos, resaltados en amarillo');},300);}else if(location.hash==='#ver-cambios')setTimeout(imp,300);else if(!seen)setTimeout(help,400);
+})();
+</script>
+
+<style>
+.ed-status{font-size:.82rem;font-weight:600;color:var(--muted);padding:0 .5em;white-space:nowrap}
+.ed-status[data-k="ok"]{color:#2E6B3F}
+.ed-status[data-k="err"]{color:#9A3A2E}
+.ed-modal input.ed-pin{font-size:1.2rem;letter-spacing:.2em;max-width:220px}
+</style>
+<script>
+(function(){
+var API=window.ED_API,E=window.ED;if(!API||!E)return;
+var PINK='suiiurislex-maqueta-pin',pin='';try{pin=localStorage.getItem(PINK)||'';}catch(e){}
+var lastAt=null,timer=null,saving=false,dirty=false;
+var pill=document.createElement('span');pill.className='ed-status';pill.setAttribute('role','status');document.querySelector('.ed-bar').appendChild(pill);
+function status(t,k){pill.textContent=t;pill.dataset.k=k||'';}
+function hora(at){try{return new Date(at).toLocaleTimeString('es-SV',{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
+var ALLOW={EM:1,B:1,STRONG:1,I:1,BR:1,SMALL:1};
+function clean(html){var t=document.createElement('template');t.innerHTML=String(html||'');
+  (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===1){walk(c);
+      if(ALLOW[c.tagName]){while(c.attributes.length)c.removeAttribute(c.attributes[0].name);}
+      else{var f=document.createDocumentFragment();if(c.tagName==='DIV'||c.tagName==='P')f.appendChild(document.createElement('br'));while(c.firstChild)f.appendChild(c.firstChild);c.replaceWith(f);}
+    }else if(c.nodeType!==3)c.remove();});})(t.content);
+  var d=document.createElement('div');d.appendChild(t.content);return d.innerHTML;}
+function serialize(){var s=E.getStore(),t={};Object.keys(s.t).forEach(function(id){t[id]={a:E.txt(E.orig[id]),h:clean(s.t[id])};});return {t:t,n:s.n};}
+function applyState(st){
+  window.ED_APPLYING=true;
+  var s={t:{},n:{}};
+  E.els.forEach(function(el){el.innerHTML=E.orig[el.dataset.eid];el.classList.remove('ed-changed');});
+  var t=(st&&st.t)||{};
+  Object.keys(t).forEach(function(id){var c=t[id];if(!c||typeof c.a!=='string')return;var el=E.els[id];
+    if(!el||E.txt(E.orig[id])!==c.a){el=null;E.els.forEach(function(x){if(!el&&E.txt(E.orig[x.dataset.eid])===c.a)el=x;});}
+    if(el){var h=clean(c.h);el.innerHTML=h;if(E.txt(h)!==c.a){el.classList.add('ed-changed');s.t[el.dataset.eid]=h;}else el.innerHTML=E.orig[el.dataset.eid];}});
+  var n=(st&&st.n)||{};Object.keys(n).forEach(function(k){if(typeof n[k]==='string'&&n[k].trim())s.n[k]=n[k];});
+  E.setStore(s);E.syncNotes();E.count();E.saveLocal();
+  window.ED_APPLYING=false;
+}
+function load(first){
+  return fetch(API+(API.indexOf('?')<0?'?':'&')+'t='+Date.now()).then(function(r){return r.json();}).then(function(r){
+    if(!r||!r.ok)throw new Error('respuesta');
+    if(r.at!==lastAt){lastAt=r.at;if(!E.isEditing()&&!dirty)applyState(r.state);}
+    status(r.at?'Guardado en línea · '+hora(r.at):'Sin cambios guardados todavía','ok');
+  }).catch(function(){status(first?'No se pudieron cargar los cambios guardados':'Sin conexión','err');});
+}
+function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function push(){
+  if(saving){clearTimeout(timer);timer=setTimeout(push,800);return;}
+  saving=true;dirty=false;status('Guardando…');
+  var rows=E.changes().map(function(c){return [c.sec,c.antes,c.ahora];});
+  var s=E.getStore();Object.keys(s.n).forEach(function(k){rows.push(['Nota',k,s.n[k]]);});
+  post({pin:pin,state:serialize(),filas:rows}).then(function(r){
+    saving=false;
+    if(r&&r.ok){lastAt=r.at;if(!dirty)status('Guardado en línea · '+hora(r.at),'ok');}
+    else if(r&&r.error==='pin'){pin='';try{localStorage.removeItem(PINK);}catch(e){}dirty=true;status('El PIN no es válido','err');E.setEdit(false);askPin(function(){E.setEdit(true);push();});}
+    else{dirty=true;status('No se guardó. Reintentando…','err');timer=setTimeout(push,5000);}
+  }).catch(function(){saving=false;dirty=true;status('Sin conexión. Reintentando…','err');timer=setTimeout(push,5000);});
+}
+function askPin(cb){
+  E.open('<h2>PIN para editar</h2><p class="muted">Escriba el PIN que le dio Fernando. Solo se pide una vez en este dispositivo.</p>'+
+  '<form id="edPinF" style="background:none;border:0;padding:0"><label for="edPin">PIN<input class="ed-pin" id="edPin" inputmode="numeric" autocomplete="off"></label><p class="muted" id="edPinMsg"></p>'+
+  '<div class="row"><button type="submit" class="primary">Continuar</button><button type="button" id="edX">Cancelar</button></div></form>');
+  E.$('edX').onclick=E.close;
+  E.$('edPinF').onsubmit=function(ev){ev.preventDefault();var v=E.$('edPin').value.trim();if(!v)return;
+    E.$('edPinMsg').textContent='Verificando…';
+    post({action:'check',pin:v}).then(function(r){
+      if(r&&r.ok){pin=v;try{localStorage.setItem(PINK,v);}catch(e){}E.close();cb();}
+      else E.$('edPinMsg').textContent='Ese PIN no es correcto. Revíselo e intente de nuevo.';
+    }).catch(function(){E.$('edPinMsg').textContent='No hay conexión. Revise su internet e intente de nuevo.';});
+  };
+  setTimeout(function(){var i=E.$('edPin');if(i)i.focus();},50);
+}
+window.ED_HOOK={
+  changed:function(){dirty=true;status('Guardando…');clearTimeout(timer);timer=setTimeout(push,1200);},
+  canEdit:function(cb){if(pin)return true;askPin(cb);return false;}
+};
+// al terminar de editar, traer lo último
+var tg=E.$('edToggle');tg.addEventListener('click',function(){if(!E.isEditing()&&!dirty&&!saving)load(false);});
+E.$('edSend').firstChild.textContent='Avisar por WhatsApp';
+status('Cargando cambios…');
+load(true);
+setInterval(function(){if(document.visibilityState==='visible'&&!E.isEditing()&&!dirty&&!saving)load(false);},20000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!E.isEditing()&&!dirty&&!saving)load(false);});
+window.addEventListener('beforeunload',function(e){if(dirty||saving){e.preventDefault();e.returnValue='';}});
+})();
+</script>
+
+</body>
+</html>
