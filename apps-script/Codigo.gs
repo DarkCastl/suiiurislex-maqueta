@@ -4,8 +4,11 @@
 // Cambie este PIN antes de implementar. Es lo que el cliente escribe para poder editar.
 const PIN = 'CAMBIE-ESTE-PIN';
 
+// ID de la hoja (la parte larga de su enlace, entre /d/ y /edit).
+const HOJA_ID = '1zW88eYrXW0U-cj1hMevxEUyrafzezXnKQsYci0qJ6RI';
+
 function hoja_(nombre, encabezados) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(HOJA_ID);
   let sh = ss.getSheetByName(nombre);
   if (!sh) {
     sh = ss.insertSheet(nombre);
