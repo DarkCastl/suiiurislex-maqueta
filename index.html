@@ -93,13 +93,13 @@ section.band{padding-block:64px}
 
 /* compra segura */
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
-.plan{margin:0}.plan svg{width:100%;max-width:100%;height:auto;display:block}
+.plan{margin:0}.plan img{width:100%;max-width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 18px 40px rgba(20,33,61,.18)}
 .check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
 .check li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .check li::before{content:"✓";color:var(--gold);font-weight:700}
 .check b{color:var(--navy)}
 .check small{color:var(--muted);font-size:.85rem;text-align:right}
-@media (max-width:760px){.split{grid-template-columns:1fr}.plan svg{max-height:340px}.check li{grid-template-columns:28px 1fr}.check small{grid-column:2;text-align:left}}
+@media (max-width:760px){.split{grid-template-columns:1fr}.plan img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}.check li{grid-template-columns:28px 1fr}.check small{grid-column:2;text-align:left}}
 
 /* areas */
 .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--navy)}
@@ -251,21 +251,8 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 
 <section class="band" id="compra">
   <div class="wrap split">
-    <figure class="plan" aria-label="Ilustración de un plano de lotificación con un lote verificado">
-      <svg viewBox="0 0 320 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="1" y="1" width="318" height="378" rx="10" fill="var(--navy)"/>
-        <g stroke="rgba(230,207,146,.35)" stroke-width="1.2">
-          <path d="M30 60h260v260H30Z"/><path d="M30 190h260"/><path d="M150 60v260"/>
-          <path d="M30 125h120M30 255h120M150 125h140M150 255h140M220 60v130M220 190v130M90 60v65M90 255v65"/>
-        </g>
-        <path d="M150 190h70v65h-70Z" fill="rgba(201,162,74,.22)" stroke="var(--gold)" stroke-width="2"/>
-        <g fill="var(--gold)"><rect x="146" y="186" width="8" height="8"/><rect x="216" y="186" width="8" height="8"/><rect x="146" y="251" width="8" height="8"/><rect x="216" y="251" width="8" height="8"/></g>
-        <g font-family="Source Sans 3, sans-serif" font-size="12" fill="rgba(230,207,146,.6)"><text x="52" y="97">L-1</text><text x="112" y="97">L-2</text><text x="176" y="97">L-3</text><text x="246" y="97">L-4</text><text x="80" y="160">L-5</text><text x="246" y="160">L-6</text><text x="80" y="226">L-7</text><text x="246" y="226">L-8</text><text x="52" y="292">L-9</text><text x="176" y="292">L-10</text><text x="246" y="292">L-11</text></g>
-        <text x="185" y="227" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="var(--gold-soft)">Lote 9</text>
-        <text x="30" y="44" font-family="Source Sans 3, sans-serif" font-size="11" letter-spacing="2" fill="rgba(230,207,146,.7)">PLANO DE LOTIFICACIÓN · REF.</text>
-        <circle cx="262" cy="340" r="26" stroke="var(--gold)" stroke-width="2"/><path d="m250 340 8 8 16-16" stroke="var(--gold)" stroke-width="2.4"/>
-        <text x="30" y="345" font-family="Source Sans 3, sans-serif" font-size="12" fill="#C8D0E0">Matrícula CNR verificada</text>
-      </svg>
+    <figure class="plan">
+      <img src="img/compra-segura.webp" width="800" height="1000" loading="lazy" alt="Plano de lotificación con un lote resaltado, certificado registral del CNR con sello de verificado, escritura con sello notarial y una lupa sobre un escritorio">
     </figure>
     <div>
       <div class="eyebrow">Compra segura</div>
