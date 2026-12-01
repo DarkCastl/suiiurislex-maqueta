@@ -32,3 +32,21 @@ Si después cambia el código de Apps Script, use **Implementar → Administrar 
 - El cliente abre el enlace, pulsa **Editar textos**, escribe el PIN una sola vez y cambia lo que quiera. Se guarda solo.
 - Cualquiera que abra el enlace ve los cambios resaltados en amarillo. **Mis cambios** muestra la lista con el antes y el ahora.
 - En la hoja de Google, la pestaña **Cambios** tiene la lista legible y **Historial** guarda copias de respaldo.
+
+## Versión pública (`sitio/`)
+
+La carpeta `sitio/` es el sitio que verán los clientes: sin editor, sin PIN y sin el aviso de maqueta, con una página por ruta (`/servicios/`, `/como-trabajamos/`, `/matrimonio/`, `/nosotros/`, `/contacto/` y una página por cada servicio), títulos y descripciones propios, datos estructurados para Google, `sitemap.xml` y medición de clics en WhatsApp (se activa sola si se instala Google Analytics 4 o el Pixel de Meta).
+
+No se edita a mano: se genera desde `index.html`, que sigue siendo la fuente de los textos.
+
+```sh
+python3 herramientas/generar_sitio.py
+```
+
+Vuelva a ejecutarlo cada vez que cambie un texto de la maqueta y suba el resultado. Para publicarlo en Cloudflare Pages:
+
+```sh
+npx wrangler@3 pages deploy sitio --project-name suijurislex --branch main
+```
+
+Pendiente del despacho, marcado en las páginas como "por confirmar": requisitos y tiempo de cada servicio, dirección, horario, foto y trayectoria. Cuando lleguen la dirección y el horario, agréguelos también a los datos estructurados (`json_ld` en el script).
