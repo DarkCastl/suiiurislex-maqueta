@@ -1,6 +1,6 @@
-# Maqueta editable · Sui Juris Lex
+# Maqueta editable · Sui Iuris Lex
 
-Maqueta del sitio de Sui Juris Lex que el cliente puede editar desde el navegador. Los cambios se guardan en una hoja de Google, y todos los que abren el enlace ven la misma versión.
+Maqueta del sitio de Sui Iuris Lex que el cliente puede editar desde el navegador. Los cambios se guardan en una hoja de Google, y todos los que abren el enlace ven la misma versión.
 
 - `index.html`: la maqueta con el editor.
 - `config.js`: el enlace de la hoja de Google que guarda los cambios.
@@ -12,7 +12,7 @@ En el repositorio: **Settings → Pages → Build and deployment → Source: Dep
 
 ## Paso 2. Crear la hoja que guarda los cambios
 
-1. Entre a [sheets.new](https://sheets.new) con su cuenta de Google. Póngale un nombre, por ejemplo "Maqueta Sui Juris Lex · cambios".
+1. Entre a [sheets.new](https://sheets.new) con su cuenta de Google. Póngale un nombre, por ejemplo "Maqueta Sui Iuris Lex · cambios".
 2. Menú **Extensiones → Apps Script**. Borre lo que aparece y pegue todo el contenido de `apps-script/Codigo.gs`.
 3. En la línea `const PIN = 'CAMBIE-ESTE-PIN';` escriba el PIN que le dará al cliente, por ejemplo `'2468'`. Guarde (ícono de disquete).
 4. Pulse **Implementar → Nueva implementación**. En el engrane elija **Aplicación web**.

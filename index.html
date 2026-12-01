@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Maqueta editable Sui Juris Lex</title>
+<title>Maqueta editable Sui Iuris Lex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -162,7 +162,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#inicio"><img src="img/sello.png" alt="Sello Sui Juris Lex"><span><b>SUI JURIS LEX</b><small>Despacho jurídico</small></span></a>
+    <a class="brand" href="#inicio"><img src="img/sello.png" alt="Sello Sui Iuris Lex"><span><b>SUI IURIS LEX</b><small>Despacho jurídico</small></span></a>
     <nav aria-label="Principal">
       <a href="#servicios">Servicios</a><a href="#pasos">Cómo trabajamos</a><a href="#compra">Compra segura</a><a href="#bodas">Matrimonio</a><a href="#contacto">Contacto</a>
     </nav>
@@ -183,7 +183,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
       </div>
       <div class="trust"><span>Trámites ante el CNR</span><span>Servicios notariales</span><span>R.M. Díaz, asesor legal</span></div>
     </div>
-    <img class="seal" src="img/sello.png" alt="Sello de Sui Juris Lex con la figura de la Justicia, R.M. Díaz, Asesor Legal">
+    <img class="seal" src="img/sello.png" alt="Sello de Sui Iuris Lex con la figura de la Justicia, R.M. Díaz, Asesor Legal">
   </div>
 </section>
 
@@ -316,7 +316,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
       <dl>
         <dt>WhatsApp</dt><dd>+503 7549-6640</dd>
         <dt>Facebook</dt><dd>@suiiurislex</dd>
-        <dt>Web</dt><dd>suijurislex.com.sv</dd>
+        <dt>Web</dt><dd>suiiurislex.com.sv</dd>
         <dt>Oficina</dt><dd class="tbd">Dirección por confirmar</dd>
         <dt>Horario</dt><dd class="tbd">Horario por confirmar</dd>
       </dl>
@@ -336,7 +336,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 
 <footer>
   <div class="wrap">
-    <div><b>SUI JURIS LEX</b> · Despacho jurídico · R.M. Díaz, Asesor Legal</div>
+    <div><b>SUI IURIS LEX</b> · Despacho jurídico · R.M. Díaz, Asesor Legal</div>
     <div>+503 7549-6640 · @suiiurislex · La información de este sitio es orientativa y no sustituye una consulta.</div>
   </div>
 </footer>
@@ -493,7 +493,7 @@ document.addEventListener('input',function(e){
 function toast(m){var t=$('edToast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true;},2600);}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function report(){
-  var c=changes(),lines=['Cambios a la maqueta de Sui Juris Lex',''];
+  var c=changes(),lines=['Cambios a la maqueta de Sui Iuris Lex',''];
   c.forEach(function(x,i){lines.push((i+1)+'. '+x.sec);lines.push('   Antes: '+x.antes);lines.push('   Ahora: '+x.ahora);lines.push('');});
   var ks=Object.keys(store.n);
   if(ks.length){lines.push('Notas:');ks.forEach(function(k){lines.push('- '+noteName(k)+': '+store.n[k].trim());});}
@@ -548,7 +548,7 @@ function send(){
   $('edCopy').onclick=function(){var ta=$('edOut');
     function fb(){ta.focus();ta.select();try{document.execCommand('copy');toast('Texto copiado. Péguelo en WhatsApp.');}catch(e){toast('Seleccione el texto y cópielo');}}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Texto copiado. Péguelo en WhatsApp.');},fb);else fb();};
-  var dl=$('edDl');if(dl)dl.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='Cambios-maqueta-Sui-Juris-Lex.txt';document.body.appendChild(a);a.click();a.remove();};
+  var dl=$('edDl');if(dl)dl.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='Cambios-maqueta-Sui-Iuris-Lex.txt';document.body.appendChild(a);a.click();a.remove();};
 }
 function applyText(t){
   var lines=t.replace(/\r/g,'').split('\n'),ok=0,miss=[],inNotes=false,lastNote=null;
@@ -575,7 +575,7 @@ function applyText(t){
 }
 function imp(){
   open('<h2>Ver cambios recibidos</h2><p class="muted">Pegue aquí el mensaje de cambios que le enviaron. Los cambios se aplican a la página y quedan resaltados en amarillo.</p>'+
-  '<textarea class="ed-out" id="edIn" placeholder="Cambios a la maqueta de Sui Juris Lex..."></textarea><p class="muted" id="edImpMsg"></p>'+
+  '<textarea class="ed-out" id="edIn" placeholder="Cambios a la maqueta de Sui Iuris Lex..."></textarea><p class="muted" id="edImpMsg"></p>'+
   '<div class="row"><button type="button" class="primary" id="edApply">Aplicar cambios</button><button type="button" id="edX">Cerrar</button></div>');
   $('edX').onclick=close;
   $('edApply').onclick=function(){var r=applyText($('edIn').value);
