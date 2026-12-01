@@ -148,6 +148,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>"""
 
 CSS_EXTRA = """
+/* el pie queda abajo aunque la página sea corta */
+body{display:flex;flex-direction:column;min-height:100vh}main{flex:1}
 /* páginas internas */
 .page-head{background:radial-gradient(120% 90% at 85% 10%,var(--navy-2),var(--navy) 60%);color:#fff}
 .page-head .wrap{padding-block:48px 52px;display:grid;gap:12px}
