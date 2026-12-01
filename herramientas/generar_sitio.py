@@ -149,7 +149,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 CSS_EXTRA = """
 /* el pie queda abajo aunque la página sea corta */
-body{display:flex;flex-direction:column;min-height:100vh}main{flex:1}
+body{display:flex;flex-direction:column;min-height:100vh}main{flex:1;display:flex;flex-direction:column}main>section:last-of-type{flex:1}
 /* páginas internas */
 .page-head{background:radial-gradient(120% 90% at 85% 10%,var(--navy-2),var(--navy) 60%);color:#fff}
 .page-head .wrap{padding-block:48px 52px;display:grid;gap:12px}
@@ -271,9 +271,9 @@ pagina('', f'{NOMBRE} · Abogado y notario en El Salvador',
        'Despacho jurídico y notarial: cancelación de hipoteca en el CNR, remedición de terrenos, compra segura, '
        'permisos de viaje de menores, matrimonio civil y empresas. Consulte por WhatsApp.',
        '\n'.join([hero, servicios, pasos, faq,
-                  '<section class="band contact"><div class="wrap head"><div class="eyebrow">Contacto</div>'
+                  '<section class="band contact"><div class="wrap"><div class="head"><div class="eyebrow">Contacto</div>'
                   '<h2>Solicite su consulta</h2><p>Escríbanos por WhatsApp o vea la dirección y el horario en la página de contacto.</p>'
-                  '<div><a class="btn btn-ghost" style="color:var(--navy)" href="@/contacto/">Ir a Contacto</a></div></div></section>']),
+                  '<div><a class="btn btn-ghost" style="color:var(--navy)" href="@/contacto/">Ir a Contacto</a></div></div></div></section>']),
        extra_ld=faq_ld)
 
 pagina('servicios', f'Servicios legales y notariales · {NOMBRE}',
