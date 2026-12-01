@@ -22,10 +22,13 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tramites import TRAMITES  # noqa: E402
 SALIDA = RAIZ / 'sitio'
 DOMINIO = 'https://suiiurislex.com.sv'
 NOMBRE = 'Sui Iuris Lex'
@@ -100,7 +103,6 @@ for t, s in zip(tarjetas, info):
     nueva = re.sub(r'<a class="more" href="[^"]*"', '<a class="more" href="@/%s/"' % s['ruta'], t)
     servicios = servicios.replace(t, nueva)
 
-pasos_lista = re.findall(r'<div class="step"><div class="num">\d</div><h3>(.*?)</h3><p>(.*?)</p>', pasos, re.S)
 
 # ---------- enlaces ----------
 ANCLAS = {
@@ -158,6 +160,11 @@ CSS_EXTRA = """
 .svc h2:first-child{margin-top:0}
 .svc p,.svc li{color:var(--muted)}
 .svc ol{padding-left:1.2em;display:grid;gap:10px}
+.svc p+p{margin-top:10px}
+.req{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.req li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.req li::before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:700}
+.nota{font-size:.9rem;margin-top:10px}
 .svc ol b{color:var(--navy)}
 .tbd{color:#9A7B2E;font-style:italic}
 .aside{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:14px;position:sticky;top:90px}
@@ -289,7 +296,11 @@ pagina('contacto', f'Contacto · {NOMBRE}',
        con_h1(contacto) + '\n' + FORM_JS, servicio='contacto')
 
 for s in info:
-    procedimiento = ''.join(f'<li><b>{texto(h)}.</b> {texto(p)}</li>' for h, p in pasos_lista)
+    c = TRAMITES[s['ruta']]
+    explica = ''.join(f'<p>{html.escape(x)}</p>' for x in c['explica'])
+    requisitos = ''.join(f'<li>{html.escape(x)}</li>' for x in c['requisitos'])
+    procedimiento = ''.join(f'<li><b>{html.escape(h)}.</b> {html.escape(p)}</li>' for h, p in c['pasos'])
+    tiempo = html.escape(c['tiempo']) if c['tiempo'] else '<span class="tbd">por confirmar.</span>'
     extra = ''
     if s['ruta'] == 'revision-previa-a-la-compra':
         extra = '<h2>Qué verificamos</h2>' + uno(r'<ul class="check">.*?</ul>', compra)
@@ -300,11 +311,12 @@ for s in info:
         page_head('Servicios', s['titulo'], s['sub']) +
         f'<img class="svc-photo" src="img/{foto}.webp" alt="" width="1200" height="720">'
         '<section class="band"><div class="wrap svc"><div>'
-        f'<h2>¿Cuándo necesita este trámite?</h2><p>{s["sub"]} {s["desc"]}</p>'
+        f'<h2>En qué consiste</h2>{explica}'
         + extra +
-        '<h2>Requisitos y documentos</h2><p class="tbd">Lista de requisitos y documentos por confirmar con el despacho.</p>'
-        f'<h2>Procedimiento</h2><ol>{procedimiento}</ol>'
-        '<p style="margin-top:12px"><b style="color:var(--navy)">Tiempo aproximado:</b> <span class="tbd">por confirmar.</span></p>'
+        f'<h2>Qué necesita</h2><ul class="req">{requisitos}</ul>'
+        '<p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>'
+        f'<h2>Cómo lo hacemos</h2><ol>{procedimiento}</ol>'
+        f'<p style="margin-top:12px"><b style="color:var(--navy)">Tiempo aproximado:</b> {tiempo}</p>'
         '</div><aside class="aside"><h3>Consulte su caso</h3>'
         '<p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>'
         + boton_wa(s['msg'], 'Consultar por WhatsApp', s['ruta']) +

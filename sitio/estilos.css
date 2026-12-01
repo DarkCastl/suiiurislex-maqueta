@@ -152,6 +152,11 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 .svc h2:first-child{margin-top:0}
 .svc p,.svc li{color:var(--muted)}
 .svc ol{padding-left:1.2em;display:grid;gap:10px}
+.svc p+p{margin-top:10px}
+.req{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.req li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.req li::before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:700}
+.nota{font-size:.9rem;margin-top:10px}
 .svc ol b{color:var(--navy)}
 .tbd{color:#9A7B2E;font-style:italic}
 .aside{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:14px;position:sticky;top:90px}
