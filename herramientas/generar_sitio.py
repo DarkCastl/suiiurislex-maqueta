@@ -27,8 +27,6 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tramites import TRAMITES  # noqa: E402
 SALIDA = RAIZ / 'sitio'
 DOMINIO = 'https://suiiurislex.com.sv'
 NOMBRE = 'Sui Iuris Lex'
@@ -49,7 +47,8 @@ def seccion(id_):
 
 
 def texto(fragmento):
-    return html.unescape(re.sub(r'<[^>]+>', '', fragmento)).strip()
+    fragmento = re.sub(r'<br\s*/?>', ' ', fragmento)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', fragmento))).strip()
 
 
 def wa(msg):
@@ -298,11 +297,14 @@ pagina('contacto', f'Contacto · {NOMBRE}',
        con_h1(contacto) + '\n' + FORM_JS, servicio='contacto')
 
 for s in info:
-    c = TRAMITES[s['ruta']]
-    explica = ''.join(f'<p>{html.escape(x)}</p>' for x in c['explica'])
-    requisitos = ''.join(f'<li>{html.escape(x)}</li>' for x in c['requisitos'])
-    procedimiento = ''.join(f'<li><b>{html.escape(h)}.</b> {html.escape(p)}</li>' for h, p in c['pasos'])
-    tiempo = html.escape(c['tiempo']) if c['tiempo'] else '<span class="tbd">por confirmar.</span>'
+    # el contenido de cada trámite sale de su sección editable en la maqueta (#t-<ruta>)
+    t = seccion('t-' + s['ruta'])
+    explica = uno(r'<div class="t-explica">(.*?)</div>', t)[len('<div class="t-explica">'):-len('</div>')]
+    requisitos = uno(r'<ul class="req">(.*?)</ul>', t)[len('<ul class="req">'):-len('</ul>')]
+    procedimiento = uno(r'<ol class="t-pasos">(.*?)</ol>', t)[len('<ol class="t-pasos">'):-len('</ol>')]
+    tiempo = re.sub(r'^.*?</b>\s*', '', uno(r'<p class="t-tiempo">.*?</p>', t)[len('<p class="t-tiempo">'):-len('</p>')], flags=re.S).strip()
+    if 'confirmar' in tiempo:
+        tiempo = '<span class="tbd">' + tiempo + '</span>'
     extra = ''
     if s['ruta'] == 'revision-previa-a-la-compra':
         extra = '<h2>Qué verificamos</h2>' + uno(r'<ul class="check">.*?</ul>', compra)
