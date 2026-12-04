@@ -138,6 +138,29 @@ footer .wrap{padding-block:28px calc(28px + 64px);display:flex;flex-wrap:wrap;ga
 footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 
 .float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:999px;padding:.85em 1.2em}
+/* trámites: cada uno se ve como página propia al abrir su enlace (#t-…) */
+.tramite{display:none}
+.tramite:target{display:block;min-height:70vh}
+main:has(> .tramite:target) > section:not(:target){display:none}
+.t-foto{width:100%;aspect-ratio:16/6;object-fit:cover;border-radius:12px;margin:0 0 32px;display:block}
+@media (max-width:760px){.t-foto{aspect-ratio:5/3}}
+.tramite .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--navy);text-decoration:none}
+.tramite .back::before{content:"← ";color:var(--gold)}
+.svc{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;align-items:start}
+.svc h3{font-size:clamp(1.15rem,2.2vw,1.4rem);margin:30px 0 12px}
+.svc > div > h3:first-child{margin-top:0}
+.svc p,.svc li{color:var(--muted)}
+.t-explica p+p{margin-top:10px}
+.svc ol{padding-left:1.2em;display:grid;gap:10px}
+.svc ol b,.t-tiempo b{color:var(--navy)}
+.t-tiempo{margin-top:12px}
+.req{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.req li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.req li::before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:700}
+.nota{font-size:.9rem;margin-top:10px}
+.aside{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:14px;position:sticky;top:90px}
+.aside h3{margin:0}
+@media (max-width:760px){.svc{grid-template-columns:1fr}.aside{position:static}}
 @media (prefers-reduced-motion:no-preference){.float{animation:pop .5s ease-out .6s both}@keyframes pop{from{transform:translateY(12px)}to{transform:none}}}
 
 /* el pie queda abajo aunque la página sea corta */

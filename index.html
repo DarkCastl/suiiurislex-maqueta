@@ -148,6 +148,29 @@ footer .wrap{padding-block:28px calc(28px + 64px);display:flex;flex-wrap:wrap;ga
 footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 
 .float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:999px;padding:.85em 1.2em}
+/* trámites: cada uno se ve como página propia al abrir su enlace (#t-…) */
+.tramite{display:none}
+.tramite:target{display:block;min-height:70vh}
+main:has(> .tramite:target) > section:not(:target){display:none}
+.t-foto{width:100%;aspect-ratio:16/6;object-fit:cover;border-radius:12px;margin:0 0 32px;display:block}
+@media (max-width:760px){.t-foto{aspect-ratio:5/3}}
+.tramite .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--navy);text-decoration:none}
+.tramite .back::before{content:"← ";color:var(--gold)}
+.svc{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;align-items:start}
+.svc h3{font-size:clamp(1.15rem,2.2vw,1.4rem);margin:30px 0 12px}
+.svc > div > h3:first-child{margin-top:0}
+.svc p,.svc li{color:var(--muted)}
+.t-explica p+p{margin-top:10px}
+.svc ol{padding-left:1.2em;display:grid;gap:10px}
+.svc ol b,.t-tiempo b{color:var(--navy)}
+.t-tiempo{margin-top:12px}
+.req{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.req li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.req li::before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:700}
+.nota{font-size:.9rem;margin-top:10px}
+.aside{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:14px;position:sticky;top:90px}
+.aside h3{margin:0}
+@media (max-width:760px){.svc{grid-template-columns:1fr}.aside{position:static}}
 @media (prefers-reduced-motion:no-preference){.float{animation:pop .5s ease-out .6s both}@keyframes pop{from{transform:translateY(12px)}to{transform:none}}}
 </style>
 <script src="config.js"></script>
@@ -199,37 +222,37 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
         <img class="ill" src="img/s-hipoteca.webp" alt="" loading="lazy">
         <div class="in"><h3>Cancelación de hipoteca</h3><p class="sub">¿Pagó su préstamo y la hipoteca sigue inscrita?</p>
         <p>1. Elaboramos el instrumento de cancelación.<br>2. Tramitamos su inscripción en el CNR.</p>
-        <a class="more" href="sitio/cancelacion-de-hipoteca/">Ver el trámite</a></div>
+        <a class="more" href="#t-cancelacion-de-hipoteca">Ver el trámite</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-terreno.webp" alt="" loading="lazy">
         <div class="in"><h3>Inmuebles</h3><p class="sub">¿El área real no coincide con la escritura?</p>
         <p>1. Remedición.<br>2. Reunión de inmuebles colindantes.<br>3. Reconocimiento de linderos.</p>
-        <a class="more" href="sitio/remedicion-de-terrenos/">Ver el trámite</a></div>
+        <a class="more" href="#t-remedicion-de-terrenos">Ver el trámite</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-compra.webp" alt="" loading="lazy">
         <div class="in"><h3>Revisión previa a la compra</h3><p class="sub">¿Va a adquirir una casa, terreno o lote?</p>
         <p>Verificamos que el inmueble se encuentre:<br>1. Libre de gravámenes.<br>2. Solvente de impuestos.</p>
-        <a class="more" href="sitio/revision-previa-a-la-compra/">Ver la revisión</a></div>
+        <a class="more" href="#t-revision-previa-a-la-compra">Ver la revisión</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-viaje.webp" alt="" loading="lazy">
         <div class="in"><h3>Asesoría para salida del país de niños y niñas</h3><p class="sub">¿Su hijo viajará con uno solo de sus padres?</p>
         <p>1. Asesoramos sobre los requisitos.<br>2. Elaboramos la autorización notarial de salida.</p>
-        <a class="more" href="sitio/viaje-de-menores/">Ver requisitos</a></div>
+        <a class="more" href="#t-viaje-de-menores">Ver requisitos</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-matrimonio.webp" alt="" loading="lazy">
         <div class="in"><h3>Matrimonio civil</h3><p class="sub">¿Desean celebrar su matrimonio?</p>
         <p>1. Usted elige el lugar.<br>Celebramos matrimonios civiles en el lugar que la pareja elija y legalizamos matrimonios celebrados en el extranjero.</p>
-        <a class="more" href="sitio/matrimonio/">Ver opciones</a></div>
+        <a class="more" href="#t-matrimonio">Ver opciones</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-empresa.webp" alt="" loading="lazy">
         <div class="in"><h3>Constitución de empresas</h3><p class="sub">¿Desea formalizar su negocio?</p>
         <p>Constitución de sociedades, registros mercantiles, licencias de funcionamiento y contratos mercantiles.</p>
-        <a class="more" href="sitio/constitucion-de-empresas/">Ver servicios</a></div>
+        <a class="more" href="#t-constitucion-de-empresas">Ver servicios</a></div>
       </article>
     </div>
   </div>
@@ -332,6 +355,133 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
     </form>
   </div>
 </section>
+
+<section class="band tramite" id="t-cancelacion-de-hipoteca">
+  <div class="wrap">
+    <a class="back" href="#servicios">Volver a Servicios</a>
+    <div class="head"><div class="eyebrow">Trámite · Cancelación de hipoteca</div><h2>Cancelación de hipoteca</h2></div>
+    <img class="t-foto" src="img/s-hipoteca.webp" alt="" loading="lazy">
+    <div class="svc">
+      <div>
+        <h3>En qué consiste</h3>
+        <div class="t-explica"><p>Cuando usted termina de pagar un préstamo con garantía hipotecaria, la hipoteca no desaparece sola: sigue inscrita sobre su inmueble en el Registro de la Propiedad Raíz e Hipotecas del CNR.</p><p>Para liberarlo, el banco o la persona que le prestó debe otorgar la cancelación ante notario, y esa cancelación debe inscribirse en el CNR. Mientras no se inscriba, el inmueble aparece con el gravamen y eso le puede impedir venderlo, donarlo o usarlo como garantía de un nuevo crédito.</p></div>
+        <h3>Qué necesita</h3>
+        <ul class="req"><li>DUI del propietario o propietarios del inmueble.</li><li>Constancia de cancelación o finiquito del préstamo emitida por el banco o acreedor.</li><li>Copia de la escritura de hipoteca o, si no la tiene, el número de matrícula del inmueble.</li><li>Si el acreedor es una persona y no un banco: su DUI, porque debe firmar la cancelación ante notario.</li><li>Si el acreedor falleció o la institución ya no existe, avísenos: se revisa el caso con otros documentos.</li></ul>
+        <p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>
+        <h3>Cómo lo hacemos</h3>
+        <ol class="t-pasos"><li><b>Revisión.</b> Verificamos en el CNR cómo está inscrita la hipoteca y qué documentos hacen falta.</li><li><b>Cancelación.</b> Gestionamos con el acreedor la escritura de cancelación, o la elaboramos y la firma ante notario.</li><li><b>Inscripción.</b> Presentamos la cancelación al CNR, damos seguimiento y le entregamos el inmueble ya liberado.</li></ol>
+        <p class="t-tiempo"><b>Tiempo aproximado:</b> por confirmar.</p>
+      </div>
+      <aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20pagu%C3%A9%20mi%20pr%C3%A9stamo%20y%20deseo%20cancelar%20la%20hipoteca" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></aside>
+    </div>
+  </div>
+</section>
+<section class="band tramite" id="t-remedicion-de-terrenos">
+  <div class="wrap">
+    <a class="back" href="#servicios">Volver a Servicios</a>
+    <div class="head"><div class="eyebrow">Trámite · Inmuebles</div><h2>Inmuebles</h2></div>
+    <img class="t-foto" src="img/s-terreno.webp" alt="" loading="lazy">
+    <div class="svc">
+      <div>
+        <h3>En qué consiste</h3>
+        <div class="t-explica"><p>Es frecuente que el área real de un terreno no coincida con la que dice la escritura: medidas antiguas, mojones que se movieron o terrenos que nunca se midieron con instrumentos.</p><p>La remedición mide el inmueble con un profesional autorizado y, con ese plano, se rectifica la escritura para que el CNR inscriba el área y los linderos correctos. También se puede reunir en un solo inmueble dos o más terrenos colindantes del mismo dueño.</p></div>
+        <h3>Qué necesita</h3>
+        <ul class="req"><li>DUI del propietario o propietarios.</li><li>Escritura de propiedad inscrita, o el número de matrícula del inmueble.</li><li>Solvencia de impuestos municipales, si el inmueble está en una zona donde se cobran.</li><li>Nombres de los colindantes, si los conoce.</li><li>El plano de remedición lo coordinamos nosotros con un perito o topógrafo autorizado.</li></ul>
+        <p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>
+        <h3>Cómo lo hacemos</h3>
+        <ol class="t-pasos"><li><b>Revisión.</b> Revisamos su escritura y el estado del inmueble en el CNR para confirmar que procede.</li><li><b>Medición.</b> El perito mide el terreno, ubica los mojones y elabora el plano para su aprobación catastral.</li><li><b>Rectificación e inscripción.</b> Elaboramos la escritura de remedición o rectificación y la inscribimos en el CNR.</li></ol>
+        <p class="t-tiempo"><b>Tiempo aproximado:</b> por confirmar.</p>
+      </div>
+      <aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20mi%20terreno%20no%20coincide%20con%20la%20escritura" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></aside>
+    </div>
+  </div>
+</section>
+<section class="band tramite" id="t-revision-previa-a-la-compra">
+  <div class="wrap">
+    <a class="back" href="#servicios">Volver a Servicios</a>
+    <div class="head"><div class="eyebrow">Trámite · Revisión previa a la compra</div><h2>Revisión previa a la compra</h2></div>
+    <img class="t-foto" src="img/s-compra.webp" alt="" loading="lazy">
+    <div class="svc">
+      <div>
+        <h3>En qué consiste</h3>
+        <div class="t-explica"><p>Antes de entregar dinero por una casa, un terreno o un lote, conviene confirmar que quien vende es el verdadero dueño y que el inmueble no tiene problemas que pasarían a usted al comprarlo.</p><p>Revisamos el inmueble en el CNR, en Catastro y en la alcaldía, y le explicamos en palabras claras si es seguro comprar, qué riesgos hay y qué debe pedirle al vendedor.</p></div>
+        <h3>Qué necesita</h3>
+        <ul class="req"><li>Copia de la escritura del vendedor, o el número de matrícula del inmueble.</li><li>Nombre completo y DUI del vendedor.</li><li>Ubicación del inmueble y, si es un lote, el nombre de la lotificación.</li><li>Si ya firmó una promesa de venta o le dieron recibos, envíenos una copia.</li></ul>
+        <p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>
+        <h3>Cómo lo hacemos</h3>
+        <ol class="t-pasos"><li><b>Verificación.</b> Consultamos el CNR y la alcaldía: dueño, hipotecas, embargos, área y solvencia.</li><li><b>Informe.</b> Le explicamos el resultado y lo que debe exigir antes de pagar.</li><li><b>Escrituración.</b> Si decide comprar, elaboramos la escritura de compraventa y la inscribimos a su nombre.</li></ol>
+        <p class="t-tiempo"><b>Tiempo aproximado:</b> por confirmar.</p>
+      </div>
+      <aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20deseo%20revisar%20una%20propiedad%20antes%20de%20comprarla" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></aside>
+    </div>
+  </div>
+</section>
+<section class="band tramite" id="t-viaje-de-menores">
+  <div class="wrap">
+    <a class="back" href="#servicios">Volver a Servicios</a>
+    <div class="head"><div class="eyebrow">Trámite · Asesoría para salida del país de niños y niñas</div><h2>Asesoría para salida del país de niños y niñas</h2></div>
+    <img class="t-foto" src="img/s-viaje.webp" alt="" loading="lazy">
+    <div class="svc">
+      <div>
+        <h3>En qué consiste</h3>
+        <div class="t-explica"><p>Cuando un niño o niña sale de El Salvador sin sus dos padres, Migración solicita una autorización notarial del padre, la madre o ambos, según con quién viaje.</p><p>Preparamos el documento notarial con los datos del viaje para que el niño o niña pueda salir sin contratiempos. Si uno de los padres vive en el extranjero o no es posible localizarlo, le orientamos sobre la opción que corresponde.</p></div>
+        <h3>Qué necesita</h3>
+        <ul class="req"><li>Partida de nacimiento del niño o niña.</li><li>Pasaporte vigente del niño o niña.</li><li>DUI del padre, la madre o ambos, según quién autoriza.</li><li>Nombre y documento de identidad de la persona que acompañará al niño o niña, si no es uno de los padres.</li><li>Destino, fechas del viaje y motivo.</li></ul>
+        <p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>
+        <h3>Cómo lo hacemos</h3>
+        <ol class="t-pasos"><li><b>Revisión.</b> Confirmamos quién debe autorizar según con quién viaja el niño o niña.</li><li><b>Documento notarial.</b> Redactamos la autorización y la firman ante notario quienes deben autorizar.</li><li><b>Entrega.</b> Le entregamos el documento listo para presentarlo en Migración.</li></ol>
+        <p class="t-tiempo"><b>Tiempo aproximado:</b> por confirmar.</p>
+      </div>
+      <aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20necesito%20una%20autorizaci%C3%B3n%20de%20viaje%20para%20mi%20hijo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></aside>
+    </div>
+  </div>
+</section>
+<section class="band tramite" id="t-matrimonio">
+  <div class="wrap">
+    <a class="back" href="#servicios">Volver a Servicios</a>
+    <div class="head"><div class="eyebrow">Trámite · Matrimonio civil</div><h2>Matrimonio civil</h2></div>
+    <img class="t-foto" src="img/boda-coatepeque.webp" alt="" loading="lazy">
+    <div class="svc">
+      <div>
+        <h3>En qué consiste</h3>
+        <div class="t-explica"><p>El matrimonio civil puede celebrarse ante notario en nuestra oficina o en el lugar que los novios elijan. Nos encargamos de los requisitos legales y de la inscripción posterior.</p><p>Si van a reconocer hijos en el mismo acto, les damos asesoría previa para hacerlo correctamente.</p></div>
+        <h3>Qué necesita</h3>
+        <ul class="req"><li>Partida de nacimiento reciente de cada contrayente.</li><li>DUI de cada contrayente; pasaporte si alguno es extranjero.</li><li>Dos testigos mayores de edad con su DUI.</li><li>Si alguno estuvo casado antes: partida de divorcio o de defunción del cónyuge anterior.</li><li>Si alguno es extranjero: sus documentos apostillados o legalizados y, si aplica, traducidos.</li><li>Si van a reconocer hijos: partida de nacimiento de cada hijo.</li></ul>
+        <p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>
+        <h3>Cómo lo hacemos</h3>
+        <ol class="t-pasos"><li><b>Revisión.</b> Revisamos los documentos de los contrayentes y les indicamos lo que haga falta.</li><li><b>Celebración.</b> El notario celebra el matrimonio en el lugar y la fecha que ustedes elijan.</li><li><b>Inscripción.</b> Gestionamos el asentamiento del matrimonio en el Registro del Estado Familiar.</li></ol>
+        <p class="t-tiempo"><b>Tiempo aproximado:</b> por confirmar.</p>
+      </div>
+      <aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20deseamos%20informaci%C3%B3n%20sobre%20matrimonio%20civil" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></aside>
+    </div>
+  </div>
+</section>
+<section class="band tramite" id="t-constitucion-de-empresas">
+  <div class="wrap">
+    <a class="back" href="#servicios">Volver a Servicios</a>
+    <div class="head"><div class="eyebrow">Trámite · Constitución de empresas</div><h2>Constitución de empresas</h2></div>
+    <img class="t-foto" src="img/s-empresa.webp" alt="" loading="lazy">
+    <div class="svc">
+      <div>
+        <h3>En qué consiste</h3>
+        <div class="t-explica"><p>Formalizar su negocio le permite facturar, contratar con otras empresas y con el Estado, y separar su patrimonio personal del de la empresa.</p><p>Le asesoramos sobre el tipo de sociedad que le conviene, elaboramos la escritura de constitución y la inscribimos en el Registro de Comercio, además de los registros en Hacienda y la alcaldía.</p></div>
+        <h3>Qué necesita</h3>
+        <ul class="req"><li>DUI de cada socio; pasaporte si alguno es extranjero.</li><li>Nombre que propone para la sociedad (con una o dos opciones de reserva).</li><li>Actividad principal del negocio y dirección donde operará.</li><li>Monto del capital y cuánto aporta cada socio.</li><li>Quién será el administrador o representante legal.</li></ul>
+        <p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p>
+        <h3>Cómo lo hacemos</h3>
+        <ol class="t-pasos"><li><b>Asesoría.</b> Definimos con usted el tipo de sociedad, los socios, el capital y la administración.</li><li><b>Escritura.</b> Elaboramos la escritura de constitución y la firman los socios ante notario.</li><li><b>Registros.</b> Inscribimos la sociedad en el Registro de Comercio y le orientamos en Hacienda y la alcaldía.</li></ol>
+        <p class="t-tiempo"><b>Tiempo aproximado:</b> por confirmar.</p>
+      </div>
+      <aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p>
+        <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20deseo%20formalizar%20mi%20empresa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></aside>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -397,6 +547,11 @@ body.editing .ed-note-btn{display:inline-block}
   <button type="button" id="edHelp" aria-label="Ayuda">?</button>
 </div>
 <div class="ed-toast" id="edToast" hidden></div>
+<script>
+// al abrir un trámite (#t-…), empezar arriba como en una página nueva
+function edTramite(){if(/^#t-/.test(location.hash))window.scrollTo(0,0);}
+window.addEventListener('hashchange',edTramite);window.addEventListener('load',edTramite);
+</script>
 <div class="ed-back" id="edBack" hidden><div class="ed-modal" role="dialog" aria-modal="true" id="edModal"></div></div>
 <script>
 (function(){
@@ -530,7 +685,7 @@ function view(){
     else{r.dataset.sure='1';r.textContent='Pulse otra vez para confirmar';}
   };
   modal.querySelectorAll('[data-undo]').forEach(function(b){b.onclick=function(){var id=b.dataset.undo;els[id].innerHTML=orig[id];els[id].classList.remove('ed-changed');delete store.t[id];save();count();view();};});
-  modal.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){close();var el=els[b.dataset.go];var d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});};});
+  modal.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){close();var el=els[b.dataset.go];var tr=el.closest('.tramite');if(tr&&location.hash!=='#'+tr.id)location.hash=tr.id;var d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});};});
 }
 function send(){
   var t=report(),n=count();
