@@ -151,7 +151,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
 @media (prefers-reduced-motion:no-preference){.float{animation:pop .5s ease-out .6s both}@keyframes pop{from{transform:translateY(12px)}to{transform:none}}}
 </style>
 <script src="config.js"></script>
-<script>window.ED_STANDALONE=true</script>
+<script>window.ED_STANDALONE=true;window.ED_BASE='2026-12-04'</script>
 </head>
 <body>
 
@@ -176,7 +176,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
     <div>
       <div class="eyebrow">Abogado y notario · El Salvador</div>
       <h1>Asesoría legal <em>con criterio</em> y responsabilidad</h1>
-      <p class="lead">Ejercemos representación legal de personas naturales y jurídicas en procesos administrativos y judiciales.</p>
+      <p class="lead">Representamos a personas naturales y jurídicas en procesos administrativos y judiciales.</p>
       <div class="ctas">
         <a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20quiero%20una%20consulta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a>
         <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
@@ -192,37 +192,37 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
     <div class="head">
       <div class="eyebrow">Servicios</div>
       <h2>Servicios legales</h2>
-      <p>Cada servicio cuenta con una página propia que detalla el procedimiento, los documentos requeridos y un acceso directo a WhatsApp.</p>
+      <p>Asesoría personalizada de acuerdo al servicio de su interés:<br>Paso 1: Contacto de identificación.<br>Paso 2: Cita presencial o virtual para asesoría sobre el proceso a realizar.<br>Paso 3: Propuesta, aprobación y ejecución.</p>
     </div>
     <div class="sit">
       <article class="card">
         <img class="ill" src="img/s-hipoteca.webp" alt="" loading="lazy">
-        <div class="in"><h3>Cancelación de hipoteca</h3><p class="sub">¿Ya pagó su préstamo y la hipoteca sigue inscrita?</p>
-        <p>Gestionamos el finiquito, elaboramos la escritura de cancelación y la presentamos para su inscripción en el CNR.</p>
+        <div class="in"><h3>Cancelación de hipoteca</h3><p class="sub">¿Pagó su préstamo y la hipoteca sigue inscrita?</p>
+        <p>1. Elaboramos el instrumento de cancelación.<br>2. Tramitamos su inscripción en el CNR.</p>
         <a class="more" href="sitio/cancelacion-de-hipoteca/">Ver el trámite</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-terreno.webp" alt="" loading="lazy">
-        <div class="in"><h3>Remedición y rectificación de terrenos</h3><p class="sub">¿El área real no coincide con la escritura?</p>
-        <p>Realizamos el proceso de remedición, reunión de inmuebles o la ubicación de mojones, rectificamos la escritura e inscribimos el área correcta.</p>
+        <div class="in"><h3>Inmuebles</h3><p class="sub">¿El área real no coincide con la escritura?</p>
+        <p>1. Remedición.<br>2. Reunión de inmuebles colindantes.<br>3. Reconocimiento de linderos.</p>
         <a class="more" href="sitio/remedicion-de-terrenos/">Ver el trámite</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-compra.webp" alt="" loading="lazy">
         <div class="in"><h3>Revisión previa a la compra</h3><p class="sub">¿Va a adquirir una casa, terreno o lote?</p>
-        <p>Verificamos hipotecas, embargos, tracto sucesivo, matrícula en el CNR y solvencia municipal antes que usted pague.</p>
+        <p>Verificamos que el inmueble se encuentre:<br>1. Libre de gravámenes.<br>2. Solvente de impuestos.</p>
         <a class="more" href="sitio/revision-previa-a-la-compra/">Ver la revisión</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-viaje.webp" alt="" loading="lazy">
         <div class="in"><h3>Asesoría para salida del país de niños y niñas</h3><p class="sub">¿Su hijo viajará con uno solo de sus padres?</p>
-        <p>Preparamos la autorización notarial de salida del país conforme a los requisitos de migración.</p>
+        <p>1. Asesoramos sobre los requisitos.<br>2. Elaboramos la autorización notarial de salida.</p>
         <a class="more" href="sitio/viaje-de-menores/">Ver requisitos</a></div>
       </article>
       <article class="card">
         <img class="ill" src="img/s-matrimonio.webp" alt="" loading="lazy">
         <div class="in"><h3>Matrimonio civil</h3><p class="sub">¿Desean celebrar su matrimonio?</p>
-        <p>Celebramos matrimonios civiles en el lugar que la pareja elija y legalizamos matrimonios celebrados en el extranjero.</p>
+        <p>1. Usted elige el lugar.<br>Celebramos matrimonios civiles en el lugar que la pareja elija y legalizamos matrimonios celebrados en el extranjero.</p>
         <a class="more" href="sitio/matrimonio/">Ver opciones</a></div>
       </article>
       <article class="card">
@@ -239,7 +239,7 @@ footer b{color:var(--gold-soft);font-family:var(--display);letter-spacing:.06em}
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Nuestra gestión en 3 pasos</div>
-      <h2>Proceso validado por usted en cada etapa</h2>
+      <h2>Usted valida el proceso en cada etapa</h2>
     </div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Diagnóstico jurídico</h3><p>Analizamos la legitimación y viabilidad de su caso con la información que disponga.</p><div class="you">Usted recibe: un análisis claro de su situación.</div></div>
@@ -615,11 +615,12 @@ function clean(html){var t=document.createElement('template');t.innerHTML=String
       else{var f=document.createDocumentFragment();if(c.tagName==='DIV'||c.tagName==='P')f.appendChild(document.createElement('br'));while(c.firstChild)f.appendChild(c.firstChild);c.replaceWith(f);}
     }else if(c.nodeType!==3)c.remove();});})(t.content);
   var d=document.createElement('div');d.appendChild(t.content);return d.innerHTML;}
-function serialize(){var s=E.getStore(),t={};Object.keys(s.t).forEach(function(id){t[id]={a:E.txt(E.orig[id]),h:clean(s.t[id])};});return {t:t,n:s.n};}
+function serialize(){var s=E.getStore(),t={};Object.keys(s.t).forEach(function(id){t[id]={a:E.txt(E.orig[id]),h:clean(s.t[id])};});return {t:t,n:s.n,base:window.ED_BASE||''};}
 function applyState(st){
   window.ED_APPLYING=true;
   var s={t:{},n:{}};
   E.els.forEach(function(el){el.innerHTML=E.orig[el.dataset.eid];el.classList.remove('ed-changed');});
+  if(st&&(st.base||'')!==(window.ED_BASE||''))st={t:{},n:{}};
   var t=(st&&st.t)||{};
   Object.keys(t).forEach(function(id){var c=t[id];if(!c||typeof c.a!=='string')return;var el=E.els[id];
     if(!el||E.txt(E.orig[id])!==c.a){el=null;E.els.forEach(function(x){if(!el&&E.txt(E.orig[x.dataset.eid])===c.a)el=x;});}
