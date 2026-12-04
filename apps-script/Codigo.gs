@@ -1,4 +1,4 @@
-// Guarda los cambios de la maqueta editable de Sui Juris Lex en esta hoja de Google.
+// Guarda los cambios de la maqueta editable de Sui Iuris Lex en esta hoja de Google.
 // Pegue este código en Extensiones > Apps Script de la hoja (vea README.md).
 
 // Cambie este PIN antes de implementar. Es lo que el cliente escribe para poder editar.
