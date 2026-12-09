@@ -61,11 +61,11 @@ Para una **vista previa** sin tocar producción, publicar la rama con `--branch 
 
 *Actualizado: 8 dic 2026.*
 
-**En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7).
+**En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico.
 
 **Pendiente:**
 - **Aviso de privacidad y medición** (PR #5, borrador, rama `medicion-y-privacidad`): página `/privacidad/` y enlace en el pie. Faltan los IDs de Google Analytics 4 (`G-…`) y del Pixel de Meta, y que don Roberto revise el texto.
-- **Datos de don Roberto** (se ocultaron hasta tenerlos): dirección y horario (Contacto y `LegalService`), foto y trayectoria (volver a crear `/nosotros/`), tiempo aproximado de cada trámite, enlace real de Facebook, revisión de los requisitos de los trámites (solo corrigió hipoteca), confirmar el trato de "usted" en "Problemas con su inmueble" y "Usted convalida el instrumento en Migración", y si se publican tarifas.
+- **Datos de don Roberto** (se ocultaron hasta tenerlos): dirección y horario (Contacto y `LegalService` de la portada: `address` hoy solo tiene el país; agregar `streetAddress`, `addressLocality` y `openingHours`), foto y trayectoria (volver a crear `/nosotros/`), tiempo aproximado de cada trámite, enlace real de Facebook, revisión de los requisitos de los trámites (solo corrigió hipoteca), confirmar el trato de "usted" en "Problemas con su inmueble" y "Usted convalida el instrumento en Migración", y si se publican tarifas.
 - **Redirigir suiiurislex.com** (el dominio de los anuncios de Facebook) a suiiurislex.com.sv.
 - **SEO local:** Perfil de Empresa en Google (necesita la dirección) y revisar velocidad con PageSpeed Insights.
 
