@@ -13,7 +13,7 @@ Es un sitio estático: HTML y CSS, sin framework ni paso de compilación. Cada r
 | `/contacto/` | Contacto |
 | `/cancelacion-de-hipoteca/`, `/remedicion-de-terrenos/`, `/revision-previa-a-la-compra/`, `/viaje-de-menores/`, `/constitucion-de-empresas/` | Una página por trámite |
 
-`/nosotros/` está oculta hasta tener la foto y la trayectoria de R.M. Díaz (la versión anterior está en el historial de git, en `sitio/nosotros/index.html`).
+El horario de atención todavía no aparece en Contacto. `/nosotros/` está oculta hasta tener la foto y la trayectoria de R.M. Díaz (la versión anterior está en el historial de git, en `sitio/nosotros/index.html`).
 
 Otros archivos: `estilos.css` (estilos compartidos), `img/` (fotos en WebP y el sello), `404.html`, `sitemap.xml` y `robots.txt`.
 
@@ -61,13 +61,13 @@ Para una **vista previa** sin tocar producción, publicar la rama con `--branch 
 
 *Actualizado: 8 dic 2026.*
 
-**En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico.
+**En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico. Dirección de la oficina (Psje. Flamenco, Block D, #9-10, Col. Maquilishuat, Ctón. El Sitio, San Miguel Centro) en Contacto y en los datos estructurados desde el 8 dic.
 
 **Pendiente:**
 - **Aviso de privacidad y medición** (PR #5, borrador, rama `medicion-y-privacidad`): página `/privacidad/` y enlace en el pie. Faltan los IDs de Google Analytics 4 (`G-…`) y del Pixel de Meta, y que don Roberto revise el texto.
-- **Datos de don Roberto** (se ocultaron hasta tenerlos): dirección y horario (Contacto y `LegalService` de la portada: `address` hoy solo tiene el país; agregar `streetAddress`, `addressLocality` y `openingHours`), foto y trayectoria (volver a crear `/nosotros/`), tiempo aproximado de cada trámite, enlace real de Facebook, revisión de los requisitos de los trámites (solo corrigió hipoteca), confirmar el trato de "usted" en "Problemas con su inmueble" y "Usted convalida el instrumento en Migración", y si se publican tarifas.
+- **Datos de don Roberto** (se ocultaron hasta tenerlos): horario de atención (Contacto y `openingHours` en el `LegalService` de la portada), foto y trayectoria (volver a crear `/nosotros/`), tiempo aproximado de cada trámite, enlace real de Facebook, revisión de los requisitos de los trámites (solo corrigió hipoteca), confirmar el trato de "usted" en "Problemas con su inmueble" y "Usted convalida el instrumento en Migración", y si se publican tarifas.
 - **Redirigir suiiurislex.com** (el dominio de los anuncios de Facebook) a suiiurislex.com.sv.
-- **SEO local:** Perfil de Empresa en Google (necesita la dirección) y revisar velocidad con PageSpeed Insights.
+- **SEO local:** Perfil de Empresa en Google (ya hay dirección; usar exactamente la misma que en el sitio) y revisar velocidad con PageSpeed Insights.
 
 ## Historia
 
