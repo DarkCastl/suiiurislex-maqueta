@@ -39,12 +39,20 @@ npx serve .
 
 Herramientas en cada computadora: git, GitHub CLI (`gh auth login`), Node.js (para `npx`) y sesión de Cloudflare (`npx wrangler@3 login`).
 
+## Rama `desarrollo` y maqueta editable
+
+La rama `desarrollo` es la versión de trabajo que revisa don Roberto. Cada página carga `editor/editor.js`, que agrega el botón **Editar textos**: él cambia textos o deja notas con su PIN, y los cambios se guardan en la hoja de Google (Apps Script de la maqueta anterior, misma URL `/exec`). Los cambios se guardan por página.
+
+- GitHub Pages publica la rama `desarrollo` en https://darkcastl.github.io/suiiurislex-maqueta/ .
+- El editor **no se carga** en `suiiurislex.com.sv`, `www.suiiurislex.com.sv` ni `suiiurislex.pages.dev`, así que unir `desarrollo` a `main` no muestra el editor en producción. Aun así, la copia limpia para Cloudflare no necesita la carpeta `editor/`.
+- Para pasar cambios a producción: copiar a los `index.html` lo que don Roberto guardó (pestaña **Cambios** de la hoja), subir `window.ED_BASE` en `editor/editor.js` para que la maqueta empiece limpia, y abrir un PR de `desarrollo` a `main`.
+
 ## Publicar en Cloudflare Pages
 
 - **Proyecto:** `suiiurislex` (el proyecto viejo `suijurislex` se borró el 8 dic 2026).
 - **Cuenta:** la del compañero que registró el dominio, id `fe7d161020deda520d7a028212ff5ce8`. La sesión de wrangler ve dos cuentas, así que hay que indicarla con `CLOUDFLARE_ACCOUNT_ID` o el comando falla.
 - **Siempre con wrangler 3**: wrangler 4 convierte el comando en un Worker y sube la carpeta completa.
-- **Desde una copia limpia** con solo los archivos del sitio (sin `.git`, `README.md`, `CLAUDE.md` ni `.gitignore`).
+- **Desde una copia limpia** con solo los archivos del sitio (sin `.git`, `README.md`, `CLAUDE.md`, `.gitignore` ni `editor/`).
 
 ```sh
 # copia limpia de main (en PowerShell usar -o con zip: pasar git archive por una tubería lo corrompe)
@@ -59,7 +67,7 @@ Para una **vista previa** sin tocar producción, publicar la rama con `--branch 
 
 ## Estado actual
 
-*Actualizado: 8 dic 2026.*
+*Actualizado: 9 dic 2026.* Rama `desarrollo` con la maqueta editable para que don Roberto revise (ver arriba).
 
 **En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico. Dirección de la oficina (Psje. Flamenco, Block D, #9-10, Col. Maquilishuat, Ctón. El Sitio, San Miguel Centro) en Contacto y en los datos estructurados desde el 8 dic.
 
