@@ -33,9 +33,20 @@ npx serve .
 
 ## Cómo trabajamos
 
-1. Cada cambio va en una rama con su PR en GitHub (`DarkCastl/suiiurislex-maqueta`); se une a `main` con *squash*.
-2. Después de unir, se publica `main` en Cloudflare Pages (ver abajo).
-3. Se actualiza la tarjeta del tablero de Trello "Sui Iuris Lex" y **este README** (sección "Estado actual").
+Hay dos ramas permanentes:
+
+- **`main`** = producción (lo que está en https://suiiurislex.com.sv).
+- **`desarrollo`** = versión de trabajo con la maqueta editable para don Roberto. **Nunca se borra.**
+
+Flujo normal:
+
+1. Los cambios (de don Roberto o del equipo) se hacen en `desarrollo`, directamente o con una rama corta que se une a `desarrollo`.
+2. Para pasar a producción se abre un PR de **`desarrollo` → `main`** y se une con **"Create a merge commit"**, **sin borrar la rama** (`gh pr merge <n> --merge`, sin `--delete-branch`). No usar *squash* en este PR: con *squash* `desarrollo` queda desfasada y el siguiente PR arrastra los mismos cambios y da conflictos.
+3. Se publica `main` en Cloudflare Pages (ver abajo).
+4. Si alguna vez se arregla algo directo en `main`, después se trae a `desarrollo` (`git switch desarrollo && git merge main && git push`) para que no se separen.
+5. Se actualiza la tarjeta del tablero de Trello "Sui Iuris Lex" y **este README** (sección "Estado actual").
+
+Las ramas cortas para cambios puntuales sí se unen con *squash* y se borran.
 
 Herramientas en cada computadora: git, GitHub CLI (`gh auth login`), Node.js (para `npx`) y sesión de Cloudflare (`npx wrangler@3 login`).
 
@@ -72,6 +83,7 @@ Para una **vista previa** sin tocar producción, publicar la rama con `--branch 
 **En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico. Dirección de la oficina (Psje. Flamenco, Block D, #9-10, Col. Maquilishuat, Ctón. El Sitio, San Miguel Centro) en Contacto y en los datos estructurados desde el 8 dic.
 
 **Pendiente:**
+- **6 cambios de don Roberto guardados el 9 dic (9:51 p. m.)** en la maqueta, todos en las tarjetas de Servicios de la portada: introducción (pasos 1–3), hipoteca (agrega "3. Entrega de escritura libre de gravamen"), compra segura (impuestos municipales y Hacienda; corregir "este" → "esté"), matrimonio (título y requisitos), empresas. Antes de aplicarlos falta aclarar con él: el texto de **empresas quedó a medias**, el título de matrimonio **tutea** ("¿Quieres celebrar tu matrimonio?") y el texto de matrimonio **quita "legalizamos matrimonios celebrados en el extranjero"**.
 - **Aviso de privacidad y medición** (PR #5, borrador, rama `medicion-y-privacidad`): página `/privacidad/` y enlace en el pie. Faltan los IDs de Google Analytics 4 (`G-…`) y del Pixel de Meta, y que don Roberto revise el texto.
 - **Datos de don Roberto** (se ocultaron hasta tenerlos): horario de atención (Contacto y `openingHours` en el `LegalService` de la portada), foto y trayectoria (volver a crear `/nosotros/`), tiempo aproximado de cada trámite, enlace real de Facebook, revisión de los requisitos de los trámites (solo corrigió hipoteca), confirmar el trato de "usted" en "Problemas con su inmueble" y "Usted convalida el instrumento en Migración", y si se publican tarifas.
 - **Redirigir suiiurislex.com** (el dominio de los anuncios de Facebook) a suiiurislex.com.sv.
