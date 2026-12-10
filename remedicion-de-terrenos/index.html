@@ -49,5 +49,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   if(window.dataLayer)dataLayer.push({event:'clic_whatsapp',servicio:s});
 });
 </script>
+<!-- Maqueta editable: el editor no se carga en el dominio de producción -->
+<script>if(!/^(www\.)?suiiurislex\.com\.sv$|^suiiurislex\.pages\.dev$/.test(location.hostname)){var s=document.createElement('script');s.src='../editor/editor.js?v=1';document.body.appendChild(s);}</script>
 </body>
 </html>
