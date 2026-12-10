@@ -2,7 +2,7 @@
 // Solo se carga fuera del dominio de producción (vea el cargador al final de cada página).
 (function(){
 window.ED_API='https://script.google.com/macros/s/AKfycbzSn_4EEaFw1qnEH5ZoDo4t3sj92EHyo18XzcWVozgR7Wlwev-ytcObOBEBCFyzB1nyJw/exec';
-window.ED_BASE='2026-12-09';
+window.ED_BASE='2026-12-10';
 window.ED_STANDALONE=true;
 
 function boot(){
