@@ -11,6 +11,7 @@ Es un sitio estático: HTML y CSS, sin framework ni paso de compilación. Cada r
 | `/como-trabajamos/` | Gestión en 3 pasos |
 | `/matrimonio/` | Matrimonio civil |
 | `/contacto/` | Contacto |
+| `/privacidad/` | Aviso de privacidad (enlazado en el pie de todas las páginas) |
 | `/cancelacion-de-hipoteca/`, `/remedicion-de-terrenos/`, `/revision-previa-a-la-compra/`, `/viaje-de-menores/`, `/constitucion-de-empresas/` | Una página por trámite |
 
 El horario de atención todavía no aparece en Contacto. `/nosotros/` está oculta hasta tener la foto y la trayectoria de R.M. Díaz (la versión anterior está en el historial de git, en `sitio/nosotros/index.html`).
@@ -21,7 +22,15 @@ Otros archivos: `estilos.css` (estilos compartidos), `img/` (fotos en WebP y el 
 
 Los textos se editan directamente en el `index.html` de cada página. El encabezado, el pie y el botón de WhatsApp se repiten en todas: si cambian, hay que cambiarlos en cada archivo.
 
-Cada página de trámite tiene su enlace de WhatsApp con un mensaje propio (`https://wa.me/50375496640?text=…`), para saber de qué servicio viene cada consulta. Los clics en WhatsApp envían el evento `clic_whatsapp` a Google Analytics 4 y al Pixel de Meta cuando se instalen.
+Cada página de trámite tiene su enlace de WhatsApp con un mensaje propio (`https://wa.me/50375496640?text=…`), para saber de qué servicio viene cada consulta. Los clics en WhatsApp envían el evento `clic_whatsapp` (parámetros `servicio` y `pagina`) a Google Analytics 4, y al Pixel de Meta si algún día se instala.
+
+## Estadísticas (Google Analytics 4 y Looker Studio)
+
+- **GA4:** cuenta "Sui Iuris Lex", propiedad `suiiurislex.com.sv`, ID de medición `G-CDB493R395`. Creada el 13 dic 2026 con la cuenta de Google de Jonathan; don Roberto se agrega como Administrador.
+- La etiqueta está al inicio del `<head>` de cada página y **solo se carga en `suiiurislex.com.sv` y `www.`**: la maqueta de GitHub Pages y las vistas previas de Cloudflare no se cuentan.
+- En GA4 hay que tener `clic_whatsapp` como **evento clave** y `servicio` como **dimensión personalizada** (ámbito: evento) para ver las consultas por servicio.
+- **Panel para don Roberto:** informe de Looker Studio conectado a la propiedad, compartido con su correo.
+- Una página nueva debe llevar el mismo bloque de GA4 en el `<head>` (copiarlo de cualquier página).
 
 El sello es `img/sello.png`: círculo con fondo transparente, 680×680, reducido a 256 colores (~90 KB). Lo usan el encabezado, la portada, el ícono de la pestaña y la imagen al compartir; para cambiarlo basta reemplazar ese archivo.
 
@@ -80,10 +89,10 @@ Para una **vista previa** sin tocar producción, publicar la rama con `--branch 
 
 *Actualizado: 13 dic 2026.* Rama `desarrollo` con la maqueta editable para que don Roberto revise (ver arriba). La maqueta está limpia (`ED_BASE='2026-12-13'`): no tiene cambios suyos sin aplicar.
 
-**En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico. Dirección de la oficina (Psje. Flamenco, Block D, #9-10, Col. Maquilishuat, Ctón. El Sitio, San Miguel Centro) en Contacto y en los datos estructurados desde el 8 dic. **6 cambios de don Roberto del 9 dic** en las tarjetas de Servicios (portada y `/servicios/`): introducción, hipoteca (3.ª línea "Entrega de escritura libre de gravamen"), compra segura (impuestos municipales y Hacienda), matrimonio (título "¿Quieres celebrar tu matrimonio?", aprobado en "tú", y requisitos) y empresas (3 pasos); también en el subtítulo de `/matrimonio/` y en la descripción de las páginas de hipoteca, compra, matrimonio y empresas. Solo se corrigió ortografía ("esté", "elige", "¿…?"). Pregunta frecuente del terreno ("¿Qué puedo hacer?" y respuesta con "en el CNR"), cambio de don Roberto del 9 dic, en la portada y en el `FAQPage`, desde el 13 dic.
+**En producción:** sitio publicado desde el 7 dic con los cambios aprobados por don Roberto. Sello con "SUI IURIS LEX" y "R.M. DIAZ" desde el 8 dic (PR #7). Datos estructurados completos del despacho en la portada (`LegalService` + `Notary`, con catálogo de los 6 servicios) desde el 8 dic; las demás páginas conservan un `LegalService` básico. Dirección de la oficina (Psje. Flamenco, Block D, #9-10, Col. Maquilishuat, Ctón. El Sitio, San Miguel Centro) en Contacto y en los datos estructurados desde el 8 dic. **6 cambios de don Roberto del 9 dic** en las tarjetas de Servicios (portada y `/servicios/`): introducción, hipoteca (3.ª línea "Entrega de escritura libre de gravamen"), compra segura (impuestos municipales y Hacienda), matrimonio (título "¿Quieres celebrar tu matrimonio?", aprobado en "tú", y requisitos) y empresas (3 pasos); también en el subtítulo de `/matrimonio/` y en la descripción de las páginas de hipoteca, compra, matrimonio y empresas. Solo se corrigió ortografía ("esté", "elige", "¿…?"). Pregunta frecuente del terreno ("¿Qué puedo hacer?" y respuesta con "en el CNR"), cambio de don Roberto del 9 dic, en la portada y en el `FAQPage`, desde el 13 dic. **Google Analytics 4** (`G-CDB493R395`) en todas las páginas y **aviso de privacidad** en `/privacidad/`, desde el 13 dic.
 
 **Pendiente:**
-- **Aviso de privacidad y medición** (PR #5, borrador, rama `medicion-y-privacidad`): página `/privacidad/` y enlace en el pie. Faltan los IDs de Google Analytics 4 (`G-…`) y del Pixel de Meta, y que don Roberto revise el texto.
+- **Estadísticas:** en GA4, marcar `clic_whatsapp` como evento clave y crear la dimensión `servicio`; armar el panel de Looker Studio; agregar a don Roberto como Administrador en GA4 y compartirle el panel. Que don Roberto revise el texto del aviso de privacidad. Pixel de Meta: solo si se van a medir los anuncios de Facebook (habría que volver a mencionarlo en `/privacidad/`).
 - **Datos de don Roberto** (se ocultaron hasta tenerlos): horario de atención (Contacto y `openingHours` en el `LegalService` de la portada), foto y trayectoria (volver a crear `/nosotros/`), tiempo aproximado de cada trámite, enlace real de Facebook, revisión de los requisitos de los trámites (solo corrigió hipoteca), confirmar el trato de "usted" en "Problemas con su inmueble" y "Usted convalida el instrumento en Migración" (el título de matrimonio ya quedó en "tú" por decisión del equipo, 9 dic), si se publican tarifas, y si sigue ofreciendo legalizar matrimonios celebrados en el extranjero (lo quitó de la tarjeta el 9 dic).
 - **Redirigir suiiurislex.com** (el dominio de los anuncios de Facebook) a suiiurislex.com.sv.
 - **SEO local:** Perfil de Empresa en Google (ya hay dirección; usar exactamente la misma que en el sitio) y revisar velocidad con PageSpeed Insights.
