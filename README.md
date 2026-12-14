@@ -35,6 +35,7 @@ Cada página de trámite tiene su enlace de WhatsApp con un mensaje propio (`htt
   - La fuente de datos se actualiza **cada 4 horas** (Recurso → Gestionar fuentes de datos añadidas → Editar → Actualización de datos). El panel no es en tiempo real: para ver quién está en el sitio en el momento, la app **Google Analytics** en el celular (pantalla de inicio) o Informes → Tiempo real en GA4.
   - Con don Roberto: agregarlo en GA4 (Administrar → Gestión del acceso a la propiedad), instalarle la app Google Analytics en su celular y compartirle el panel como Lector; opcional, envío programado del panel por correo.
   - Falta: que lleguen datos para revisar cómo se ven las gráficas llenas; opcional, una línea dorada bajo el encabezado y acercar las tarjetas al encabezado.
+  - 14 dic: el panel ya muestra datos. El filtro "Solo Whatsapp" había quedado con el valor vacío (al crearlo el evento aún no existía y Looker no guardó lo escrito); se volvió a escribir `clic_whatsapp` y ya cuenta. `clic_whatsapp` está marcado como evento clave en GA4. Don Roberto tiene acceso de Lector a la propiedad de GA4.
   - En la interfaz en español de Looker Studio la métrica de eventos se llama "Número de eventos" y el control de fechas "Filtro por periodo". Para copiar el estilo de un gráfico a otro: clic derecho → Copiar, y en el otro clic derecho → Pegado especial → Pegar solo estilo (Ctrl+Alt+V pega el gráfico entero, no el estilo).
 - Una página nueva debe llevar el mismo bloque de GA4 en el `<head>` (copiarlo de cualquier página).
 
