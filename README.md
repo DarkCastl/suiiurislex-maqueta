@@ -29,7 +29,10 @@ Cada página de trámite tiene su enlace de WhatsApp con un mensaje propio (`htt
 - **GA4:** cuenta "Sui Iuris Lex", propiedad `suiiurislex.com.sv`, ID de medición `G-CDB493R395`. Creada el 13 dic 2026 con la cuenta de Google de Jonathan; don Roberto se agrega como Administrador.
 - La etiqueta está al inicio del `<head>` de cada página y **solo se carga en `suiiurislex.com.sv` y `www.`**: la maqueta de GitHub Pages y las vistas previas de Cloudflare no se cuentan.
 - En GA4 hay que tener `clic_whatsapp` como **evento clave** y `servicio` como **dimensión personalizada** (ámbito: evento) para ver las consultas por servicio.
-- **Panel para don Roberto:** informe de Looker Studio conectado a la propiedad, compartido con su correo.
+- **Panel para don Roberto:** informe de Looker Studio "Sui Iuris Lex · Estadísticas del sitio" (cuenta de Google de Jonathan), conectado a la propiedad; se comparte con su correo como Lector. Colores del sitio: azul marino `#14213D`, dorado `#C9A24A`, fondo `#F7F4EC`, texto `#1A2233`, borde `#E3DCCB`.
+  - Hecho (13 dic): sello (imagen por URL `https://suiiurislex.com.sv/img/sello.png`), título, filtro de periodo (hoy − 27 días hasta hoy) y 4 tarjetas: Personas que visitaron (Usuarios activos), Visitas (Sesiones), Páginas vistas (Vistas), Consultas por WhatsApp (Número de eventos + filtro "Solo Whatsapp": Nombre del evento = `clic_whatsapp`).
+  - Falta: gráficas de visitas por día (Fecha), consultas por servicio (dimensión personalizada **Servicio** + filtro Solo Whatsapp), páginas más vistas, dispositivo, canal de origen y ciudad; mejorar el diseño.
+  - En la interfaz en español de Looker Studio la métrica de eventos se llama "Número de eventos" y el control de fechas "Filtro por periodo".
 - Una página nueva debe llevar el mismo bloque de GA4 en el `<head>` (copiarlo de cualquier página).
 
 El sello es `img/sello.png`: círculo con fondo transparente, 680×680, reducido a 256 colores (~90 KB). Lo usan el encabezado, la portada, el ícono de la pestaña y la imagen al compartir; para cambiarlo basta reemplazar ese archivo.
