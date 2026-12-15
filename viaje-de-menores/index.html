@@ -15,7 +15,7 @@
 <link rel="icon" href="../img/sello.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../estilos.css?v=20261214b">
+<link rel="stylesheet" href="../estilos.css?v=20261214c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "Sui Iuris Lex", "url": "https://suiiurislex.com.sv/", "telephone": "+503 7549-6640", "image": "https://suiiurislex.com.sv/img/sello.png", "areaServed": "El Salvador"}</script>
 </head>
 <body data-servicio="viaje-de-menores">
@@ -32,7 +32,7 @@
 </header>
 
 <main>
-<section class="page-head has-photo"><img class="svc-photo" src="../img/s-viaje.webp" alt="" width="1200" height="720"><div class="ph-bar"><div class="wrap"><div class="eyebrow">Servicios</div><h1>Salida segura de niños fuera del país</h1><p>¿Su hijo viajará con uno solo de sus padres?</p></div></div></section><section class="band"><div class="wrap svc"><div><h2>En qué consiste</h2><p>Cuando un niño o niña sale de El Salvador sin sus dos padres, Migración solicita una autorización notarial del padre, la madre o ambos, según con quién viaje.</p><p>Preparamos el documento notarial con los datos del viaje para que el niño o niña pueda salir sin contratiempos. Si uno de los padres vive en el extranjero o no es posible localizarlo, le orientamos sobre la opción que corresponde.</p><h2>Qué necesita</h2><ul class="req"><li>Partida de nacimiento del niño o niña.</li><li>Pasaporte vigente del niño o niña.</li><li>DUI del padre, la madre o ambos, según quién autoriza.</li><li>Nombre y documento de identidad de la persona que acompañará al niño o niña, si no es uno de los padres.</li><li>Destino, fechas del viaje y motivo.</li></ul><p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p><h2>Cómo lo hacemos</h2><ol><li><b>Revisión.</b> Confirmamos quién debe autorizar según con quién viaja el niño o niña.</li><li><b>Documento notarial.</b> Redactamos la autorización y la firman ante notario quienes deben autorizar.</li><li><b>Entrega.</b> Le entregamos el documento listo para presentarlo en Migración.</li></ol></div><aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p><a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20necesito%20una%20autorizaci%C3%B3n%20de%20viaje%20para%20mi%20hijo" target="_blank" rel="noopener" data-servicio="viaje-de-menores"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a><a class="back" href="../servicios/">Volver a Servicios</a></aside></div></section>
+<div class="ph-stick"><div class="ph-bar"><div class="wrap"><div class="eyebrow">Servicios</div><h1>Salida segura de niños fuera del país</h1><p>¿Su hijo viajará con uno solo de sus padres?</p></div></div></div><section class="page-head has-photo"><img class="svc-photo" src="../img/s-viaje.webp" alt="" width="1200" height="720"></section><section class="band"><div class="wrap svc"><div><h2>En qué consiste</h2><p>Cuando un niño o niña sale de El Salvador sin sus dos padres, Migración solicita una autorización notarial del padre, la madre o ambos, según con quién viaje.</p><p>Preparamos el documento notarial con los datos del viaje para que el niño o niña pueda salir sin contratiempos. Si uno de los padres vive en el extranjero o no es posible localizarlo, le orientamos sobre la opción que corresponde.</p><h2>Qué necesita</h2><ul class="req"><li>Partida de nacimiento del niño o niña.</li><li>Pasaporte vigente del niño o niña.</li><li>DUI del padre, la madre o ambos, según quién autoriza.</li><li>Nombre y documento de identidad de la persona que acompañará al niño o niña, si no es uno de los padres.</li><li>Destino, fechas del viaje y motivo.</li></ul><p class="nota">Los documentos pueden variar según su caso. Envíenos una foto por WhatsApp y le confirmamos.</p><h2>Cómo lo hacemos</h2><ol><li><b>Revisión.</b> Confirmamos quién debe autorizar según con quién viaja el niño o niña.</li><li><b>Documento notarial.</b> Redactamos la autorización y la firman ante notario quienes deben autorizar.</li><li><b>Entrega.</b> Le entregamos el documento listo para presentarlo en Migración.</li></ol></div><aside class="aside"><h3>Consulte su caso</h3><p>Escríbanos por WhatsApp y le indicamos el siguiente paso.</p><a class="btn btn-wa" href="https://wa.me/50375496640?text=Hola%2C%20necesito%20una%20autorizaci%C3%B3n%20de%20viaje%20para%20mi%20hijo" target="_blank" rel="noopener" data-servicio="viaje-de-menores"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a><a class="back" href="../servicios/">Volver a Servicios</a></aside></div></section>
 </main>
 
 <footer>
@@ -50,6 +50,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   if(window.fbq)fbq('track','Contact',{content_name:s});
   if(window.dataLayer)dataLayer.push({event:'clic_whatsapp',servicio:s});
 });
+</script>
+<script>
+/* barra azul de los servicios: se queda arriba al desplazarse; se compacta y se vuelve sólida fuera de la foto */
+(function(){var st=document.querySelector('.ph-stick'),ph=document.querySelector('.page-head.has-photo'),hd=document.querySelector('header');if(!st||!ph)return;var bar=st.firstElementChild,r=document.documentElement;
+function u(){var h=hd?hd.getBoundingClientRect().bottom:0;r.style.setProperty('--hh',Math.max(0,h)+'px');st.classList.toggle('compact',window.scrollY>40);
+r.style.setProperty('--bh',bar.getBoundingClientRect().height+'px');st.classList.toggle('solid',ph.getBoundingClientRect().bottom<h+bar.getBoundingClientRect().height);}
+u();addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);})();
 </script>
 <!-- Maqueta editable: el editor no se carga en el dominio de producción -->
 <script>if(!/^(www\.)?suiiurislex\.com\.sv$|^suiiurislex\.pages\.dev$/.test(location.hostname)){var s=document.createElement('script');s.src='../editor/editor.js?v=1';document.body.appendChild(s);}</script>
