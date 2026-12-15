@@ -170,14 +170,13 @@ body{display:flex;flex-direction:column;min-height:100vh}main{flex:1;display:fle
 .page-head .wrap{padding-block:48px 52px;display:grid;gap:12px}
 .page-head h1{color:#fff;font-size:clamp(1.9rem,4.2vw,2.7rem);line-height:1.15}
 .page-head p{color:#C8D0E0;font-size:1.12rem;max-width:40em}
-/* servicios: la barra azul queda igual pero translúcida, con la foto empezando detrás de ella */
-.page-head.has-photo{position:relative;overflow:hidden}
-.page-head.has-photo .svc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
-.page-head.has-photo .ph-bar{position:relative;z-index:1;background:rgba(20,33,61,.62)}
-.page-head.has-photo::after{content:"";display:block;aspect-ratio:16/6;max-height:420px}
+/* servicios: la foto se ve casi completa y la barra azul translúcida va encima de su parte de arriba */
+.page-head.has-photo{position:relative;overflow:hidden;background:var(--navy)}
+.page-head.has-photo .svc-photo{width:100%;height:auto;aspect-ratio:5/3;max-height:82vh;object-fit:cover;object-position:50% 25%;display:block}
+.page-head.has-photo .ph-bar{position:absolute;top:0;left:0;right:0;background:rgba(20,33,61,.62)}
 .page-head.has-photo h1,.page-head.has-photo p,.page-head.has-photo .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .page-head.has-photo p{color:#E4E9F2}
-@media (max-width:760px){.page-head.has-photo::after{aspect-ratio:5/3}.page-head.has-photo .ph-bar{background:rgba(20,33,61,.7)}}
+@media (max-width:760px){.page-head.has-photo .ph-bar{background:rgba(20,33,61,.7)}.page-head.has-photo .ph-bar .wrap{padding-block:28px 30px}.page-head.has-photo .svc-photo{aspect-ratio:1/1;max-height:none}}
 .svc{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;align-items:start}
 .svc h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:34px 0 12px}
 .svc h2:first-child{margin-top:0}
